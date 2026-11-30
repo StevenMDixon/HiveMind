@@ -28,7 +28,7 @@ public class Update
 
     public record QueryRequest(string Name, ICollection<QueryFilters> Filters);
 
-    public static Results<Ok, NotFound<string>, ValidationProblem> Handle(QueryService queryService, [FromRoute] int id, [FromBody] QueryRequest request)
+    public static Results<Ok, NotFound<string>, ValidationProblem> Handle(IQueryService queryService, [FromRoute] int id, [FromBody] QueryRequest request)
     {
         var query = queryService.GetQueryByID(id);
 

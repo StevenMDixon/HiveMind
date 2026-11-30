@@ -31,9 +31,9 @@ public partial class MediaImporterBackgroundService(
             // Create a new scope for database operations
             using (var scope = _scopeFactory.CreateScope())
             {
-                var libraryService = scope.ServiceProvider.GetRequiredService<LibraryService>();
-                var mediaItemService = scope.ServiceProvider.GetRequiredService<Services.MediaItemService>();
-                var settingsService = scope.ServiceProvider.GetRequiredService<SettingsService>();
+                var libraryService = scope.ServiceProvider.GetRequiredService<ILibraryService>();
+                var mediaItemService = scope.ServiceProvider.GetRequiredService<IMediaItemService>();
+                var settingsService = scope.ServiceProvider.GetRequiredService<ISettingService>();
                 
                 var unprocessedLibraries = libraryService.GetUnprocessedLibraries();
 
@@ -88,9 +88,9 @@ public partial class MediaImporterBackgroundService(
 
                         var importer = ImporterFactory.Resolve(targetLibary.Type);
 
-                        var tagService = scope.ServiceProvider.GetRequiredService<TagsService>();
-                        var showService = scope.ServiceProvider.GetRequiredService<ShowService>();
-                        var queryService = scope.ServiceProvider.GetRequiredService<QueryService>();
+                        var tagService = scope.ServiceProvider.GetRequiredService<ITagService>();
+                        var showService = scope.ServiceProvider.GetRequiredService<IShowService>();
+                        var queryService = scope.ServiceProvider.GetRequiredService<IQueryService>();
 
                         var importerResults = importer.Generate([.. files.Where(x => !currentMediaItems.Any(y => y.FilePath == x))], mountedPath, targetLibary.Path, targetLibary.DefaultTags, showService, tagService, queryService);
 

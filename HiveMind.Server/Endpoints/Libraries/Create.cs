@@ -16,7 +16,7 @@ public class Create
 
     public record LibraryRequest(string Name, string Path, string PathsToIgnore, string DefaultTags, LibraryType Type);
 
-    public static Results<Ok, NoContent, ValidationProblem> Handle(LibraryService libraryService, [FromBody] LibraryRequest request)
+    public static Results<Ok, NoContent, ValidationProblem> Handle(ILibraryService libraryService, [FromBody] LibraryRequest request)
     {
         var newLibrary = new Entities.Library
         {

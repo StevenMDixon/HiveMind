@@ -24,7 +24,7 @@ public class QueuePercentages
         public int total { get; set; } = 0;
     }
 
-    public static Results<Ok<GetQueueResponse>, NotFound<string>> Handle(MediaItemService mediaService)
+    public static Results<Ok<GetQueueResponse>, NotFound<string>> Handle(IMediaItemService mediaService)
     {
         var results = new Dictionary<LibraryType, Meta>();
 

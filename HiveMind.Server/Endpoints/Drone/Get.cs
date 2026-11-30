@@ -16,7 +16,7 @@ public class Get
 
     public record Station(int Id, string Name);
 
-    public static Results<Ok<Drone>, NotFound<string>> Handle(DroneService droneService, [FromRoute] int id)
+    public static Results<Ok<Drone>, NotFound<string>> Handle(IDroneService droneService, [FromRoute] int id)
     {
         var drone = droneService.GetById(id);
        

@@ -75,7 +75,7 @@ public class Scheduler(IServiceProvider serviceProvider, ScheduleDataProvider sc
 
     public GenerationResult ExecuteSchedule(List<INode> scheduleNodes, ScheduleContext scheduleData)
     {
-        var settingService = _serviceProvider.GetRequiredService<SettingsService>();
+        var settingService = _serviceProvider.GetRequiredService<ISettingService>();
 
         var generationContext = new GenerationContext
         {

@@ -10,7 +10,7 @@ public class Delete
     {
         app.MapDelete("/{id:int}", Handle);
     }
-    public static async Task<Results<Ok, NotFound>> Handle(LibraryService libraryService, [FromRoute] int id)
+    public static async Task<Results<Ok, NotFound>> Handle(ILibraryService libraryService, [FromRoute] int id)
     {
         var library = libraryService.GetById(id);
         if (library is null)

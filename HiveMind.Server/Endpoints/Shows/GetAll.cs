@@ -21,7 +21,7 @@ public class GetAll
        int? Count
     );
 
-    public static Results<Ok<ShowsResponse>, NotFound> Handle(ShowService showService, [AsParameters] Parameters filters)
+    public static Results<Ok<ShowsResponse>, NotFound> Handle(IShowService showService, [AsParameters] Parameters filters)
     {
         var shows = showService.Get();
 

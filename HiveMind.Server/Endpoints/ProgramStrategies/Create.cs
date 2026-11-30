@@ -26,7 +26,7 @@ public class Create
 
     public record ProgramStrategyRequest(string Name, int? AdvancedDays, bool? Active, DateOnly? StartDate, DateOnly? EndDate);
 
-    public static Results<Ok, NoContent, ValidationProblem> Handle(ProgramStrategyService programStrategyService, [FromBody] ProgramStrategyRequest request)
+    public static Results<Ok, NoContent, ValidationProblem> Handle(IProgramStrategyService programStrategyService, [FromBody] ProgramStrategyRequest request)
     {
         var newProgramStrategy = new Entities.ProgramStrategy
         {

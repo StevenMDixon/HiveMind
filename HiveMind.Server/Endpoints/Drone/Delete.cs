@@ -12,7 +12,7 @@ public class Delete
             .WithName("Delete");
     }
 
-    public static Results<Ok, NoContent, ValidationProblem> Handle(DroneService droneService, [FromRoute] int id)
+    public static Results<Ok, NoContent, ValidationProblem> Handle(IDroneService droneService, [FromRoute] int id)
     {
         var drone = droneService.GetById(id);
         if (drone == null)

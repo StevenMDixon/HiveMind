@@ -26,7 +26,7 @@ public class Create
 
     public record CreateRequest(string Name, TagCategory Category);
 
-    public static Results<Ok<int>, NoContent, ValidationProblem> Handle(TagsService service, [FromBody] CreateRequest createRequest)
+    public static Results<Ok<int>, NoContent, ValidationProblem> Handle(ITagService service, [FromBody] CreateRequest createRequest)
     {
         var existingTag = service.GetByName(createRequest.Name);
 

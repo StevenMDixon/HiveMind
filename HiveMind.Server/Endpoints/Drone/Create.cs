@@ -14,7 +14,7 @@ public class Create
 
     public record CreateRequest(string hostName, string Name, int Slots);
 
-    public static Results<Ok, NoContent, ValidationProblem> Handle(DroneService droneService, [FromBody] CreateRequest createRequest)
+    public static Results<Ok, NoContent, ValidationProblem> Handle(IDroneService droneService, [FromBody] CreateRequest createRequest)
     {
         droneService.Create(createRequest.Name, createRequest.hostName, createRequest.Slots);
         return TypedResults.Ok();

@@ -16,7 +16,7 @@ public class RegisterDrone
 
     public record RegisterResponse(int Id);
 
-    public static Results<Ok<RegisterResponse>, NoContent, ValidationProblem> Handle(DroneService droneService, [FromBody] RegisterRequest request)
+    public static Results<Ok<RegisterResponse>, NoContent, ValidationProblem> Handle(IDroneService droneService, [FromBody] RegisterRequest request)
     {
         var drone = droneService.GetByHostName(request.hostName);
 

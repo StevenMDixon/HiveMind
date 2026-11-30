@@ -26,7 +26,7 @@ public class Create
     public record Response(int Id);
 
     public record QueryRequest(string Name);
-    public static Results<Ok<Response>, NoContent, ValidationProblem> Handle(QueryService queryService, [FromBody] QueryRequest request)
+    public static Results<Ok<Response>, NoContent, ValidationProblem> Handle(IQueryService queryService, [FromBody] QueryRequest request)
     {
         var newQuery = new Entities.Query
         {

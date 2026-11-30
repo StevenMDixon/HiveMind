@@ -27,7 +27,7 @@ public class ReprocessLibrary
 
     //public record LibraryRequest(string LibraryName, string LibraryPath, string PathsToIgnore, LibraryType LibraryType);
 
-    public static Results<Ok, NotFound<string>, NoContent, ValidationProblem> Handle(LibraryService libraryService, [FromRoute] int id)
+    public static Results<Ok, NotFound<string>, NoContent, ValidationProblem> Handle(ILibraryService libraryService, [FromRoute] int id)
     {
         var library = libraryService.GetById(id);
 

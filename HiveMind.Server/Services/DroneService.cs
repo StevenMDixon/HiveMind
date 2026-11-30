@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HiveMind.Server.Services;
 
-public class DroneService(SqliteDBContext context) : BaseService<Drone>(context)
+public class DroneService(SqliteDBContext context) : BaseService<Drone>(context), IDroneService
 {
     public List<Drone> GetAll()
     {

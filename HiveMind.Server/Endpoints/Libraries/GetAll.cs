@@ -20,7 +20,7 @@ public class GetAll
        int? Count
    );
 
-    public static Results<Ok<GetAllLibrariesResponse>, NotFound> Handle(LibraryService libraryService, [AsParameters] Parameters filters)
+    public static Results<Ok<GetAllLibrariesResponse>, NotFound> Handle(ILibraryService libraryService, [AsParameters] Parameters filters)
     {
         var libraries = libraryService.Get();
 

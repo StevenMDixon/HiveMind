@@ -17,7 +17,7 @@ public class Get
     public record MediaItem(int Id, string Title, double Duration, int LibraryId, string? MediaType, string FilePath,
      int Width, int Height, string Resolution, int EpisodeNumber, int SeasonNumber, Show? Show, IEnumerable<Tag> Tags, string ThumbnailUrl, string LibraryType);
 
-    public static Results<Ok<MediaItem>, NoContent, NotFound<string>> Handle(MediaItemService service, [FromRoute] int id)
+    public static Results<Ok<MediaItem>, NoContent, NotFound<string>> Handle(IMediaItemService service, [FromRoute] int id)
     {
         var mediaItem = service.GetMediaItemByID(id);
 

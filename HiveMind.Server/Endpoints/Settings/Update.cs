@@ -16,7 +16,7 @@ public class Update
 
     public record SettingRequest(string Value);
 
-    public static Results<Ok, NotFound<string>, ValidationProblem> Handle(SettingsService settingService, [FromRoute] int id, [FromBody] SettingRequest request)
+    public static Results<Ok, NotFound<string>, ValidationProblem> Handle(ISettingService settingService, [FromRoute] int id, [FromBody] SettingRequest request)
     {
         var setting = settingService.GetById(id);
 

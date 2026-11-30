@@ -19,7 +19,7 @@ public static class GetAll
        int? Count
     );
 
-    public static Results<Ok<GetAllLineupsResponse>, NotFound> Handle(LineupService lineupService, [AsParameters] Parameters filters)
+    public static Results<Ok<GetAllLineupsResponse>, NotFound> Handle(ILineupService lineupService, [AsParameters] Parameters filters)
     {
         var lineups = lineupService.Get();
 

@@ -20,7 +20,7 @@ public static class GetAll
        int? Count
     );
 
-    public static Results<Ok<GetAllStationsResponse>, NotFound> Handle(StationService stationService, [AsParameters] Parameters filters)
+    public static Results<Ok<GetAllStationsResponse>, NotFound> Handle(IStationService stationService, [AsParameters] Parameters filters)
     {
         var stations = stationService.Get();
 

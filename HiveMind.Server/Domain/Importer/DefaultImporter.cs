@@ -7,7 +7,7 @@ namespace HiveMind.Server.Domain.Importer;
 
 public class DefaultImporter : IImporter
 {
-    public List<VideoMeta> Generate(List<string> files, string mountedPath, string libraryPath, string defaultTags, ShowService showService, TagsService tagService, QueryService queryService)
+    public List<VideoMeta> Generate(List<string> files, string mountedPath, string libraryPath, string defaultTags, IShowService showService, ITagService tagService, IQueryService queryService)
     {
         var results = new List<VideoMeta>();
 

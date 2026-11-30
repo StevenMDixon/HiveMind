@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HiveMind.Server.Services;
 
-public class ProgramStrategyLineupService(SqliteDBContext context) : BaseService<ProgramStrategyLineup>(context)
+public class ProgramStrategyLineupService(SqliteDBContext context) : BaseService<ProgramStrategyLineup>(context), IProgramStrategyLineupService
 {
     public ProgramStrategyLineup? GetProgramStrategyLineupById(int Id)
     {

@@ -12,7 +12,7 @@ public class Delete
             .WithName("DeleteTags");
     }
 
-    public static Results<Ok, NoContent, ValidationProblem, NotFound<string>> Handle(TagsService service, [FromRoute] int id)
+    public static Results<Ok, NoContent, ValidationProblem, NotFound<string>> Handle(ITagService service, [FromRoute] int id)
     {
         var existingTag = service.GetById(id);
 

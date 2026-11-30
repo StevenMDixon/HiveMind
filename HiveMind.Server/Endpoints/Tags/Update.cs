@@ -27,7 +27,7 @@ public class Update
 
     public record UpdateRequest(string Name, TagCategory Category);
 
-    public static Results<Ok, NoContent, NotFound<string>, ValidationProblem> Handle(TagsService service, [FromBody] UpdateRequest updateRequest, [FromRoute] int id)
+    public static Results<Ok, NoContent, NotFound<string>, ValidationProblem> Handle(ITagService service, [FromBody] UpdateRequest updateRequest, [FromRoute] int id)
     {
         var tagToUpdate = service.GetById(id);
 

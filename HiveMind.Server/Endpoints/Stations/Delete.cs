@@ -12,7 +12,7 @@ namespace HiveMind.Server.Endpoints.Stations
                 .WithName("DeleteStation");
         }
 
-        public static Results<Ok, NotFound<string>> Handle(StationService stationService, [FromRoute] int id)
+        public static Results<Ok, NotFound<string>> Handle(IStationService stationService, [FromRoute] int id)
         {
             var station = stationService.GetById(id);
 

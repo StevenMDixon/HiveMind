@@ -18,7 +18,7 @@ public class Get
 
     public record ShowsResponse(Show Show);
 
-    public static Results<Ok<ShowsResponse>, NotFound<string>> Handle(ShowService showService, [FromRoute] int id)
+    public static Results<Ok<ShowsResponse>, NotFound<string>> Handle(IShowService showService, [FromRoute] int id)
     {
         var show = showService.GetById(id);
         

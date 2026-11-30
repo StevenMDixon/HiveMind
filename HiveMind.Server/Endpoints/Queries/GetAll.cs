@@ -20,7 +20,7 @@ public static class GetAll
        int? Count
     );
 
-    public static Results<Ok<GetAllQueriesResponse>, NotFound> Handle(QueryService queryService, [AsParameters] Parameters filters)
+    public static Results<Ok<GetAllQueriesResponse>, NotFound> Handle(IQueryService queryService, [AsParameters] Parameters filters)
     {
         var queries = queryService.Get();
 

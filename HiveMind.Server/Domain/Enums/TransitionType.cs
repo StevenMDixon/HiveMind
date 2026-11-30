@@ -7,5 +7,6 @@ public enum TransitionType
 {
     None,
     Midroll,
-    Postroll
+    Postroll,
+    Preroll
 }

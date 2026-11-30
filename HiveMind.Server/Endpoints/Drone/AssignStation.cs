@@ -14,7 +14,7 @@ public class AssignStation
 
     public record StationAssigmentRequest(List<int> StationIds);
 
-    public static Results<Ok, NoContent, ValidationProblem> Handle(DroneService droneService, [FromBody] StationAssigmentRequest stationAssigmentRequest)
+    public static Results<Ok, NoContent, ValidationProblem> Handle(IDroneService droneService, [FromBody] StationAssigmentRequest stationAssigmentRequest)
     {
         
 

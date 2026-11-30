@@ -30,7 +30,7 @@ public class Update
     
     public record UpdatedTag(int Id, string Name, TagCategory Category);
 
-    public static Results<Ok, NotFound<string>, ValidationProblem> Handle(MediaItemService mediaItemService, TagsService tagService, [FromRoute] int id, [FromBody] MediaItemUpdateRequest request)
+    public static Results<Ok, NotFound<string>, ValidationProblem> Handle(IMediaItemService mediaItemService, ITagService tagService, [FromRoute] int id, [FromBody] MediaItemUpdateRequest request)
     {
         var mediaItem = mediaItemService.GetMediaItemByID(id);
 

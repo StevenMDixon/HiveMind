@@ -20,7 +20,7 @@ public class GetAll
        int? Count
     );
 
-    public static Results<Ok<GetAllProgramStrategiesResponse>, NotFound> Handle(ProgramStrategyService programStrategy, [AsParameters] MediaParameters filters)
+    public static Results<Ok<GetAllProgramStrategiesResponse>, NotFound> Handle(IProgramStrategyService programStrategy, [AsParameters] MediaParameters filters)
     {
         var strategies = programStrategy.GetAllProgramStrategies();
 

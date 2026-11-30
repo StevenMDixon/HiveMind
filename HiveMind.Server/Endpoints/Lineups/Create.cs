@@ -25,7 +25,7 @@ public class Create
 
     public record LineupRequest(string Name, TimeOnly StartTime);
 
-    public static Results<Ok, NoContent, ValidationProblem> Handle(LineupService lineupService, [FromBody] LineupRequest request)
+    public static Results<Ok, NoContent, ValidationProblem> Handle(ILineupService lineupService, [FromBody] LineupRequest request)
     {
         var newLineup = new Entities.Lineup
         {

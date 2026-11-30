@@ -15,7 +15,7 @@ public static class Get
 
     public record Query(int Id, string Name, string Type, ICollection<Filter>? Filters);
 
-    public static Results<Ok<Query>, NotFound<string>> Handle(QueryService queryService, [FromRoute] int id)
+    public static Results<Ok<Query>, NotFound<string>> Handle(IQueryService queryService, [FromRoute] int id)
     {
         var query = queryService.GetQueryByID(id);
         if (query is not null)

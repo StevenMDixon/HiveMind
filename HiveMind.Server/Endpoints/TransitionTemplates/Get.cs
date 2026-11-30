@@ -17,7 +17,7 @@ public class Get
     public record TransitionTemplateSlot(int Id, int SlotType, int TransitionTemplateId, int Index);
 
 
-    public static Results<Ok<TransitionTemplate>, NotFound> Handle(TransitionTemplateService transitionTemplateService, [FromRoute] int Id)
+    public static Results<Ok<TransitionTemplate>, NotFound> Handle(ITransitionTemplateService transitionTemplateService, [FromRoute] int Id)
     {
         var transitionTemplate = transitionTemplateService.GetById(Id);
 

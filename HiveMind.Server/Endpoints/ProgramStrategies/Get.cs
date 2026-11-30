@@ -18,7 +18,7 @@ public class Get
 
     public record StrategyEvent(int Id, string Name, int ProgramStrategyId, int PromoDays, int QueryId, DateOnly EventDate);
 
-    public static Results<Ok<ProgramStrategy>, NotFound<string>> Handle(ProgramStrategyService programStrategyService, [FromRoute] int id)
+    public static Results<Ok<ProgramStrategy>, NotFound<string>> Handle(IProgramStrategyService programStrategyService, [FromRoute] int id)
     {
         var strategy = programStrategyService.GetById(id);
 

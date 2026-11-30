@@ -13,7 +13,7 @@ public class Create
 
     public record StationRequest(string Name, int Number, string Logo);
 
-    public static Results<Ok, NoContent> Handle(StationService stationService, [FromBody] StationRequest request)
+    public static Results<Ok, NoContent> Handle(IStationService stationService, [FromBody] StationRequest request)
     {
 
         var newStation = new Entities.Station

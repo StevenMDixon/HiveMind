@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HiveMind.Server.Services;
 
-public class BatchService(SqliteDBContext context) : BaseService<ScheduleBatch>(context)
+public class BatchService(SqliteDBContext context) : BaseService<ScheduleBatch>(context), IBatchService
 {
     public IEnumerable<ScheduleBatch> GetUnprocessedBatches()
     {
@@ -41,9 +41,9 @@ public class BatchService(SqliteDBContext context) : BaseService<ScheduleBatch>(
         _context.SaveChanges();
     }
 
-    public void DeleteBatchItems(List<ScheduleBatch> items)
+    public void DeleteBatchItems(List<ScheduleBatchItem> items)
     {
-        _context.ScheduleBatches.RemoveRange(items);
+        _context.ScheduleBatchItems.RemoveRange(items);
         _context.SaveChanges();
     }
 }

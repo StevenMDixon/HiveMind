@@ -15,7 +15,7 @@ public class Get
     public record Station(int Id, string Name, int Number, string Logo, int? StrategyId);
     public record GetStationsResponse(Station Station);
 
-    public static Results<Ok<GetStationsResponse>, NotFound<string>> Handle(StationService stationService, [FromRoute] int id)
+    public static Results<Ok<GetStationsResponse>, NotFound<string>> Handle(IStationService stationService, [FromRoute] int id)
     {
         var station = stationService.GetById(id);
         if (station == null) return TypedResults.NotFound($"A station with the ID: {id} was not found.");

@@ -16,7 +16,7 @@ public class GetScheduleData
 
     public record DroneScheduleResults(string StationNumber, string ScheduleJson);
 
-    public static Results<Ok<List<DroneScheduleResults>>, NoContent, ValidationProblem> Handle(DroneService droneService, [FromRoute] int id, [FromQuery] DateTime? date)
+    public static Results<Ok<List<DroneScheduleResults>>, NoContent, ValidationProblem> Handle(IDroneService droneService, [FromRoute] int id, [FromQuery] DateTime? date)
     {
         var requestedDate = date ?? DateTime.Today;
 
