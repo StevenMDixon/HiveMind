@@ -21,7 +21,7 @@ public class GetAll
        int? Count
     );
 
-    public static Results<Ok<Response>, NoContent, ValidationProblem> Handle(TransitionTemplateService service, [AsParameters] Parameters filters)
+    public static Results<Ok<Response>, NoContent, ValidationProblem> Handle(ITransitionTemplateService service, [AsParameters] Parameters filters)
     {
         var transitions = service.Get();
 

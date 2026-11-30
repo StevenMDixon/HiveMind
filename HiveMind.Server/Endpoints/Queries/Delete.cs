@@ -12,7 +12,7 @@ public class Delete
             .WithName("DeleteQuery");
     }
 
-    public static Results<Ok, NotFound<string>> Handle(QueryService queryService, [FromRoute] int id)
+    public static Results<Ok, NotFound<string>> Handle(IQueryService queryService, [FromRoute] int id)
     {
         var query = queryService.GetQueryByID(id);
 

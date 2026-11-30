@@ -32,7 +32,7 @@ public class Update
 
     public record ProgramStrategyEvent(int Id, int? ProgramStrategyId, string Name, int PromoDays, int QueryId, DateOnly EventDate);
 
-    public static Results<Ok, NotFound<string>, ValidationProblem> Handle(ProgramStrategyService programStrategyService, [FromRoute] int id, [FromBody] ProgramStrategyRequest request)
+    public static Results<Ok, NotFound<string>, ValidationProblem> Handle(IProgramStrategyService programStrategyService, [FromRoute] int id, [FromBody] ProgramStrategyRequest request)
     {
         var strategy = programStrategyService.GetById(id);
 

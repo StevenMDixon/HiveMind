@@ -18,7 +18,7 @@ public class SchedulingBackgroundService(IServiceScopeFactory scopeFactory, ILog
             // Create a new scope for database operations
             using (var scope = _scopeFactory.CreateScope())
             {
-                var libraryService = scope.ServiceProvider.GetRequiredService<LibraryService>();
+                var libraryService = scope.ServiceProvider.GetRequiredService<ILibraryService>();
                 var unprocessedLibraries = libraryService.GetUnprocessedLibraries();
 
                 if (unprocessedLibraries != null && unprocessedLibraries.Any())
@@ -38,9 +38,9 @@ public class SchedulingBackgroundService(IServiceScopeFactory scopeFactory, ILog
 
     private static async Task CleanupSchedules(IServiceScope scope, CancellationToken stoppingToken)
     {
-        var settingsService = scope.ServiceProvider.GetRequiredService<SettingsService>();
-        var batchService = scope.ServiceProvider.GetRequiredService<BatchService>();
-        var scheduleService = scope.ServiceProvider.GetRequiredService<ScheduleService>();
+        var settingsService = scope.ServiceProvider.GetRequiredService<ISettingService>();
+        var batchService = scope.ServiceProvider.GetRequiredService<IBatchService>();
+        var scheduleService = scope.ServiceProvider.GetRequiredService<ISchedulingService>();
 
         var retentionDaysSetting = settingsService.GetByName("Schedule Retention Days");
         if (retentionDaysSetting != null && int.TryParse(retentionDaysSetting.Value, out int retentionDays))
@@ -73,14 +73,14 @@ public class SchedulingBackgroundService(IServiceScopeFactory scopeFactory, ILog
                 }
             }
 
-            batchService.DeleteBatchItems(batchesToDelete);
+            batchService.Delete(batchesToDelete);
         }
     }
 
     private static async Task CreateBatches(IServiceScope scope, CancellationToken stoppingToken)
     {
-        var programStrategyService = scope.ServiceProvider.GetRequiredService<ProgramStrategyService>();
-        var batchService = scope.ServiceProvider.GetRequiredService<BatchService>();
+        var programStrategyService = scope.ServiceProvider.GetRequiredService<IProgramStrategyService>();
+        var batchService = scope.ServiceProvider.GetRequiredService<IBatchService>();
 
         var programToProcess = programStrategyService.GetAvailableStrategiesToProcess();
 
@@ -131,7 +131,7 @@ public class SchedulingBackgroundService(IServiceScopeFactory scopeFactory, ILog
     private async Task ProcessBatch(IServiceScope scope, CancellationToken stoppingToken)
     {
         
-        var batchService = scope.ServiceProvider.GetRequiredService<BatchService>();
+        var batchService = scope.ServiceProvider.GetRequiredService<IBatchService>();
 
         var openBatches = batchService.GetUnprocessedBatches();
 
@@ -145,7 +145,7 @@ public class SchedulingBackgroundService(IServiceScopeFactory scopeFactory, ILog
         // each batch item represents a day in the overall schedule.
         var batchItemsToProcess = batch.ScheduleBatchItems?.Where(x => x.IsCompleted == false);
 
-        var lineupService = scope.ServiceProvider.GetRequiredService<LineupService>();
+        var lineupService = scope.ServiceProvider.GetRequiredService<ILineupService>();
 
         // Complete batch early if there are no items to process
         if (batchItemsToProcess == null || !batchItemsToProcess.Any())
@@ -156,7 +156,7 @@ public class SchedulingBackgroundService(IServiceScopeFactory scopeFactory, ILog
             return;
         }
 
-        var programScheduleLineupService  = scope.ServiceProvider.GetRequiredService<ProgramStrategyLineupService>();
+        var programScheduleLineupService  = scope.ServiceProvider.GetRequiredService<IProgramStrategyLineupService>();
 
         // Process each batch item
         foreach (var batchItem in batchItemsToProcess)

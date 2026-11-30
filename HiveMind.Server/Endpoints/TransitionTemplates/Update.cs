@@ -18,7 +18,7 @@ public class Update
 
     public record Slot(int Id, TransitionSlot SlotType, int TransitionTemplateId, int Index);
 
-    public static Results<Ok, NoContent, ValidationProblem> Handle(TransitionTemplateService transitionTemplateService, [FromBody] UpdateRequest updateRequest)
+    public static Results<Ok, NoContent, ValidationProblem> Handle(ITransitionTemplateService transitionTemplateService, [FromBody] UpdateRequest updateRequest)
     {
         var template = transitionTemplateService.GetById(updateRequest.id);
 

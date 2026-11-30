@@ -14,7 +14,7 @@ public class Update
 
     public record UpdateRequest(int Id, string? HostName, string? Name, int? Slots, List<int>? Stations);
 
-    public static Results<Ok, NoContent, ValidationProblem, NotFound> Handle(DroneService droneService, StationService stationService, [FromBody] UpdateRequest updateRequest)
+    public static Results<Ok, NoContent, ValidationProblem, NotFound> Handle(IDroneService droneService, IStationService stationService, [FromBody] UpdateRequest updateRequest)
     {
         var drone = droneService.GetById(updateRequest.Id);
 

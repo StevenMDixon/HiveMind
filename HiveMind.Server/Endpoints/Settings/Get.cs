@@ -14,7 +14,7 @@ public class Get
 
     public record SettingsResponse(ICollection<Setting> Settings);
 
-    public static Results<Ok<SettingsResponse>, NotFound> Handle(SettingsService settingsService)
+    public static Results<Ok<SettingsResponse>, NotFound> Handle(ISettingService settingsService)
     {
         var settings = settingsService.Get();
 

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HiveMind.Server.Services;
 
-public class MediaItemService(SqliteDBContext context) : BaseService<MediaItem>(context)
+public class MediaItemService(SqliteDBContext context) : BaseService<MediaItem>(context), IMediaItemService
 {
     public IEnumerable<MediaItem> GetAllMediaItems()
     {

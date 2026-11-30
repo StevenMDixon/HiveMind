@@ -25,7 +25,7 @@ public class Update
     }
 
     public record LineupRequest(string? Name, TimeOnly? StartTime, string? JsonData);
-    public static Results<Ok, NotFound<string>, ValidationProblem> Handle(LineupService lineupService, [FromRoute] int id, [FromBody] LineupRequest request)
+    public static Results<Ok, NotFound<string>, ValidationProblem> Handle(ILineupService lineupService, [FromRoute] int id, [FromBody] LineupRequest request)
     {
         var lineup = lineupService.GetById(id);
 

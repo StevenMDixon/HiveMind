@@ -22,7 +22,7 @@ public class GetAll
        int? Count
     );
 
-    public static Results<Ok<Response>, NoContent, ValidationProblem> Handle(TagsService service, [AsParameters] Parameters filters)
+    public static Results<Ok<Response>, NoContent, ValidationProblem> Handle(ITagService service, [AsParameters] Parameters filters)
     {
         var tags = service.Get();
 

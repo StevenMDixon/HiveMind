@@ -18,21 +18,22 @@ builder.Services.AddDbContext<SqliteDBContext>(options => options.UseSqlite(Sqli
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddScoped<StationService>();
-builder.Services.AddScoped<LibraryService>();
-builder.Services.AddScoped<MediaItemService>();
-builder.Services.AddScoped<ShowService>();
-builder.Services.AddScoped<TagsService>();
-builder.Services.AddScoped<QueryService>();
-builder.Services.AddScoped<LineupService>();
-builder.Services.AddScoped<SettingsService>();
-builder.Services.AddScoped<ProgramStrategyService>();
-builder.Services.AddScoped<BatchService>();
-builder.Services.AddScoped<ProgramStrategyLineupService>();
-builder.Services.AddScoped<TransitionTemplateService>();
-builder.Services.AddScoped<ScheduleService>();
-builder.Services.AddScoped<DroneService>();
-builder.Services.AddScoped<ProgramEventService>();
+builder.Services.AddScoped<IStationService, StationService>();
+builder.Services.AddScoped<ILibraryService, LibraryService>();
+builder.Services.AddScoped<IMediaItemService, MediaItemService>();
+builder.Services.AddScoped<IShowService,ShowService>();
+builder.Services.AddScoped<ITagService, TagsService>();
+builder.Services.AddScoped<IQueryService, QueryService>();
+builder.Services.AddScoped<ISettingService, SettingsService>();
+builder.Services.AddScoped<IProgramStrategyService, ProgramStrategyService>();
+builder.Services.AddScoped<IBatchService, BatchService>();
+builder.Services.AddScoped<ITransitionTemplateService, TransitionTemplateService>();
+builder.Services.AddScoped<ISchedulingService,ScheduleService>();
+builder.Services.AddScoped<IDroneService, DroneService>();
+builder.Services.AddScoped<IProgramRotationService, ProgramRotationService>();
+builder.Services.AddScoped<IProgramStrategyLineupService, ProgramStrategyLineupService>();
+builder.Services.AddScoped<IProgramEventService, ProgramEventService>();
+builder.Services.AddScoped<ILineupService, LineupService>();
 
 builder.Services.AddScoped<ScheduleDataProvider>();
 

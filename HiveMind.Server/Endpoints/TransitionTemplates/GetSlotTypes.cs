@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http.HttpResults;
+﻿using System.Reflection;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace HiveMind.Server.Endpoints.TransitionTemplates;
 
@@ -10,12 +11,18 @@ public class GetSlotTypes
             .WithName("GetAllSlotTypes");
     }
 
+    private static Boolean isUserDefinable(Domain.Enums.TransitionSlot slot)
+    {
+        var member = typeof(Domain.Enums.TransitionSlot).GetMember(slot.ToString()).FirstOrDefault();
+        return member?.GetCustomAttribute<Domain.Enums.UserDefinable>()?._userDefinable ?? false;
+    }
+
     public record Response(Dictionary<int, string> Slots);
 
     public static Results<Ok<Response>, NotFound<string>> Handle()
     {
         return TypedResults.Ok(new Response(
             Enum.GetValues<Domain.Enums.TransitionSlot>()
-               .ToDictionary(t => (int)t, t => t.ToString())));
+               .Where(isUserDefinable).ToDictionary(t => (int)t, t => t.ToString())));
     }
 }

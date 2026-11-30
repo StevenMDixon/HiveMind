@@ -12,7 +12,7 @@ public class Delete
             .WithName("DeleteLineup");
     }
 
-    public static Results<Ok, NotFound<string>> Handle(LineupService lineupService, [FromRoute] int id)
+    public static Results<Ok, NotFound<string>> Handle(ILineupService lineupService, [FromRoute] int id)
     {
         var lineup = lineupService.GetById(id);
 

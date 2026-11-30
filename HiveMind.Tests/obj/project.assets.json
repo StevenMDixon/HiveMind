@@ -2595,6 +2595,7 @@
     "net10.0": [
       "HiveMind.Server >= 1.0.0",
       "Microsoft.EntityFrameworkCore.InMemory >= 10.0.10",
+      "Microsoft.EntityFrameworkCore.Sqlite >= 10.0.10",
       "Microsoft.NET.Test.Sdk >= 18.8.1",
       "Microsoft.OpenApi >= 2.7.5",
       "NSubstitute >= 6.2.0",
@@ -2653,6 +2654,10 @@
         "targetAlias": "net10.0",
         "dependencies": {
           "Microsoft.EntityFrameworkCore.InMemory": {
+            "target": "Package",
+            "version": "[10.0.10, )"
+          },
+          "Microsoft.EntityFrameworkCore.Sqlite": {
             "target": "Package",
             "version": "[10.0.10, )"
           },

@@ -15,7 +15,7 @@ public class QueryTest
 
     public record QueryResult(ICollection<MediaItem> MediaItems);
 
-    public static Results<Ok<QueryResult>, NotFound<string>> Handle(QueryService queryService, [FromRoute] int id)
+    public static Results<Ok<QueryResult>, NotFound<string>> Handle(IQueryService queryService, [FromRoute] int id)
     {
         var queryResults = queryService.GetMediaItemsByQueryId(id).Take(20);
 

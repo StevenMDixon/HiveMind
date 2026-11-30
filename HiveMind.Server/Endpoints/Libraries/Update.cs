@@ -28,7 +28,7 @@ public class Update
 
     public record LibraryRequest(string Name, string Path, string PathsToIgnore, LibraryType Type, string DefaultTags);
 
-    public static Results<Ok, NotFound<string>, NoContent, ValidationProblem> Handle(LibraryService libraryService, [FromRoute] int id, [FromBody] LibraryRequest request)
+    public static Results<Ok, NotFound<string>, NoContent, ValidationProblem> Handle(ILibraryService libraryService, [FromRoute] int id, [FromBody] LibraryRequest request)
     {
        var library = libraryService.GetById(id);
 

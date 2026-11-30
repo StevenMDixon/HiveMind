@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace HiveMind.Server.Services;
 
-public class ProgramEventService(SqliteDBContext context) : BaseService<ProgramEvent>(context)
+public class ProgramEventService(SqliteDBContext context) : BaseService<ProgramEvent>(context), IProgramEventService
 {
     public IEnumerable<ProgramEvent> GetUpComingEvents(int programStrategyID, DateTime currentDate)
     {
@@ -20,15 +20,5 @@ public class ProgramEventService(SqliteDBContext context) : BaseService<ProgramE
         }
 
         return results;
-    }
-
-    public ProgramEvent? GetProgramEventByID(int Id)
-    {
-        return Get().FirstOrDefault(x => x.Id == Id);
-    }
-
-    public IEnumerable<ProgramEvent> GetProgramEventByProgramId(int Id)
-    {
-        return Get().Where(x => x.ProgramStrategyId == Id);
     }
 }

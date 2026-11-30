@@ -16,7 +16,7 @@ public class GetUntaggedByType
             .WithName("GetUntaggedByType");
     }
 
-    public static Results<Ok<int>, NoContent, NotFound<string>> Handle(MediaItemService service, [FromRoute] string type)
+    public static Results<Ok<int>, NoContent, NotFound<string>> Handle(IMediaItemService service, [FromRoute] string type)
     {
         var mediaItems = service.GetAllMediaItems().Where(x => x.Library!.Type.ToString() == type);
 

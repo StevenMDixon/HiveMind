@@ -15,10 +15,12 @@ public class GetAll
 
     public record Station(int Id, string Name, string Logo);
 
-    public static Results<Ok<List<Drone>>, NoContent> Handle(DroneService droneService)
+    public static Results<Ok<List<Drone>>, NoContent> Handle(IDroneService droneService)
     {
         var drones = droneService.GetAll();
 
-        return TypedResults.Ok(drones.Select(x => new Drone(x.Id, x.Name, x.HostName, x.Stations?.Select(y => new Station(y.Id, y.Name, y.Logo)).ToList() ?? [])).ToList());
+        var items = drones.Select(x => new Drone(x.Id, x.Name, x.HostName, x.Stations?.Select(y => new Station(y.Id, y.Name, y.Logo)).ToList() ?? [])).ToList();
+
+        return TypedResults.Ok(items);
     }
 }

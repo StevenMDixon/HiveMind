@@ -14,7 +14,7 @@ public class Get
 
     public record Library(int Id, string Name, string Path, string PathsToIgnore, LibraryType Type, string DefaultTags);
 
-    public static Results<Ok<Library>, NotFound<string>> Handle(LibraryService libraryService, [FromRoute] int id)
+    public static Results<Ok<Library>, NotFound<string>> Handle(ILibraryService libraryService, [FromRoute] int id)
     {
         var library = libraryService.GetById(id);
         if (library is not null)

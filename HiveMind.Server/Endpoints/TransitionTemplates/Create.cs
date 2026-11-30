@@ -15,7 +15,7 @@ public class Create
 
     public record CreateRequest(string templateName);
 
-    public static Results<Ok, NoContent, ValidationProblem> Handle(TransitionTemplateService transitionTemplateService, [FromBody] CreateRequest createRequest)
+    public static Results<Ok, NoContent, ValidationProblem> Handle(ITransitionTemplateService transitionTemplateService, [FromBody] CreateRequest createRequest)
     {
         transitionTemplateService.Create(new TransitionTemplate() { Name = createRequest.templateName });
         return TypedResults.Ok();

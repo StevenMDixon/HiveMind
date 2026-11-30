@@ -12,7 +12,7 @@ public class Delete
             .WithName("DeleteProgramStrategy");
     }
 
-    public static Results<Ok, NotFound<string>> Handle(ProgramStrategyService programStrategyService, [FromRoute] int id)
+    public static Results<Ok, NotFound<string>> Handle(IProgramStrategyService programStrategyService, [FromRoute] int id)
     {
         var strategy = programStrategyService.GetById(id);
 

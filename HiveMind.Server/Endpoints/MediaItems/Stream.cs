@@ -12,7 +12,7 @@ public class Stream
             .WithName("StreamMedia");
     }
 
-    public static Results<IResult, NotFound<string>> Handle(MediaItemService service, SettingsService settings, [FromRoute] int id)
+    public static Results<IResult, NotFound<string>> Handle(IMediaItemService service, ISettingService settings, [FromRoute] int id)
     {
         var mediaItem = service.GetMediaItemByID(id);
 

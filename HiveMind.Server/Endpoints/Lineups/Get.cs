@@ -13,7 +13,7 @@ public static class Get
 
     public record Lineup(int Id, string Name, TimeOnly StartTime, string JsonData);
 
-    public static Results<Ok<Lineup>, NotFound<string>> Handle(LineupService lineupService, [FromRoute] int id)
+    public static Results<Ok<Lineup>, NotFound<string>> Handle(ILineupService lineupService, [FromRoute] int id)
     {
         var lineup = lineupService.GetById(id);
 

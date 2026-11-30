@@ -15,7 +15,7 @@ public class Update
 
     public record ShowRequest(string? Name, Ratings? Rating);
 
-    public static Results<Ok, NotFound<string>, ValidationProblem> Handle(ShowService showService, [FromRoute] int id, [FromBody] ShowRequest request)
+    public static Results<Ok, NotFound<string>, ValidationProblem> Handle(IShowService showService, [FromRoute] int id, [FromBody] ShowRequest request)
     {
         var show = showService.GetById(id);
 
