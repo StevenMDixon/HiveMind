@@ -6,7 +6,7 @@ using HiveMind.Server.Services;
 namespace HiveMind.Server.Domain.Scheduler.Sources;
 class QueryIdDataSource : IDataSource
 {
-    public required int Id;
+    public required int Id {get; set;}
 
     public Query? GetQuery(IQueryService queryService)
     {

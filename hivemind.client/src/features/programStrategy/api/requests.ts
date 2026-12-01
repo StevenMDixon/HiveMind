@@ -51,7 +51,7 @@ export const updateProgramStrategy = async (strategy: ProgramStrategy) => {
     const result = await fetch('/api/strategies/' + strategy.id, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(strategy),
+        body: JSON.stringify({...strategy, lastScheduleDate: new Date(strategy.lastScheduleDate).toISOString().split("T")[0]}),
     });
 
     return result;

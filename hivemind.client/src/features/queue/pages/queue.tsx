@@ -25,16 +25,13 @@ const QueueCard = ({ name, done, total }: QueueCardProps) => {
 
     const handleNavigate = async (name: string) => {
         try {
-            // Fetch data imperatively. This respects caching rules.
             const data = await queryClient.fetchQuery({
             queryKey: ['Media'],
             queryFn: () => getRandomMediabyType(name),
-            // Optional: specify staleTime if you want to use cached data instead of forcing a network hit
             staleTime: 0, 
             });
 
             navigate('/queue/' + data);
-            // You can now safely use the data right here in the handler
         } catch (error) {
             console.error('Fetch failed:', error);
         }
@@ -57,10 +54,10 @@ const QueueCard = ({ name, done, total }: QueueCardProps) => {
                 </Stack>
                 <LinearProgress
                     sx={{ mt: '1em;' }}
-                
-                variant="determinate"
-                value={done/total}
-                    aria-label="Items Completed"
+                    color="secondary"
+                    variant="determinate"
+                    value={done/total}
+                        aria-label="Items Completed"
                 />
             </CardContent>
           </Card>
