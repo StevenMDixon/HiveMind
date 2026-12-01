@@ -32,6 +32,8 @@ export const getQueries = async () => {
         const data = await response.json();
         return data.queries;
     }
+
+    throw new Error(`Failed to fetch queries: ${response.status} ${response.statusText}`);
 };
 
 export const createQuery = async (query: Query) => {
@@ -40,6 +42,11 @@ export const createQuery = async (query: Query) => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(query),
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to create query: ${response.status} ${response.statusText}`);
+    }
+
     return response.json();
 };
 
@@ -48,6 +55,10 @@ export const deleteQuery = async (queryId: number) => {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' }
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to delete query: ${response.status} ${response.statusText}`);
+    }
 
     return response;
 };
@@ -58,6 +69,10 @@ export const updateQuery = async(query: Query) => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(query),
     });
+
+    if (!result.ok) {
+        throw new Error(`Failed to update query: ${result.status} ${result.statusText}`);
+    }
 
     return result;
 }

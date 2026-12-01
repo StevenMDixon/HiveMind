@@ -7,7 +7,8 @@ export const getLibraries = async () => {
         const data = await response.json();
         return data.libraries
     }
-    return [];
+
+    throw new Error(`Failed to fetch libraries: ${response.status} ${response.statusText}`);
 };
 
 export const getLibraryTypes = async (): Promise<EnumOptionsObj> => {
@@ -27,6 +28,10 @@ export const createLibrary = async (libraryInputs: Library) => {
         body: JSON.stringify(libraryInputs),
     });
 
+    if (!response.ok) {
+        throw new Error(`Failed to create library: ${response.status} ${response.statusText}`);
+    }
+
     return response;
 };
 
@@ -35,6 +40,10 @@ export const deleteLibrary = async (libraryId: number) => {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' }
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to delete library: ${response.status} ${response.statusText}`);
+    }
 
     return response;
 };
@@ -57,6 +66,10 @@ export const updateLibrary = async (item: Library) => {
         body: JSON.stringify({...item}),
     });
 
+    if (!result.ok) {
+        throw new Error(`Failed to update library: ${result.status} ${result.statusText}`);
+    }
+
     return result;
 }
 
@@ -65,6 +78,10 @@ export const reprocessLibrary = async (libraryId: number) => {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' }
     });
+
+    if (!result.ok) {
+        throw new Error(`Failed to reprocess library: ${result.status} ${result.statusText}`);
+    }
 
     return result;
 }
@@ -90,5 +107,6 @@ export const getImportStatus = async () => {
         const data = await response.json();
         return data
     }
-    return null;
+    
+    throw new Error(`Failed to fetch import status: ${response.status} ${response.statusText}`);
 }

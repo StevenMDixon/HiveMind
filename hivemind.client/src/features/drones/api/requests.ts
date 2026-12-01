@@ -9,7 +9,7 @@ export const getDrones = async (): Promise<Drone[]> => {
         return data;
     }
 
-    return [];
+    throw new Error(`Failed to fetch drone: ${response.status} ${response.statusText}`);
 }
 
 export const getDrone = async (id: string): Promise<EditDrone> => {
@@ -24,30 +24,48 @@ export const getDrone = async (id: string): Promise<EditDrone> => {
     return {
         ...data,
         stations: data.stations.map((x: Station) => x.id)
-        };
+    };
 }
 
 export const createDrone = async (drone: Drone) => {
-    return await fetch('/api/drone', {
+    var response =  await fetch('/api/drone', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...drone }),
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to create drone: ${response.status} ${response.statusText}`);
+    }
+
+    return response;
 }
 
 export const updateDrone = async (drone: EditDrone) => {
-    return await fetch(`/api/drone/`, {
+    var response = await fetch(`/api/drone/`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...drone }),
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to update drone: ${response.status} ${response.statusText}`);
+    }
+
+    return response;
 }
 
 export const deleteDrone = async (id: number) => {
-    return await fetch('/api/drone/' + id , {
+    var response = await fetch('/api/drone/' + id , {
         method: 'Delete',
         headers: { 'Content-Type': 'application/json' },
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to delete drone: ${response.status} ${response.statusText}`);
+    }
+
+    return response;
 }
 
 export const getStations = async (): Promise<Station[]> => {
@@ -63,6 +81,6 @@ export const getStations = async (): Promise<Station[]> => {
 
         return stationOptions;
     }
-
-    return [];
+    
+    throw new Error(`Failed to fetch stations: ${response.status} ${response.statusText}`);
 }

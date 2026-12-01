@@ -10,8 +10,8 @@ export const getShows = async (): Promise<Show[]> => {
         return data.shows;
     }
 
-    return [];
-}
+    throw new Error(`Failed to fetch shows: ${response.status} ${response.statusText}`);
+};
 
 export const getShow = async (id: string | undefined): Promise<Show> => {
     const response = await fetch('/api/shows/' + id);
@@ -31,6 +31,10 @@ export const createShow = async(showInputs: Show) => {
         body: JSON.stringify(showInputs),
     });
 
+    if (!response.ok) {
+        throw new Error(`Failed to create show: ${response.status} ${response.statusText}`);
+    }
+
     return response;
 }
 
@@ -40,6 +44,10 @@ export const updateShow = async (item: Show) => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({name: item.name, rating: item.rating}),
     });
+
+    if (!result.ok) {
+        throw new Error(`Failed to update show: ${result.status} ${result.statusText}`);
+    }
 
     return result;
 }

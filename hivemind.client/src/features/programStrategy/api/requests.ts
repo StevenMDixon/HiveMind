@@ -21,6 +21,10 @@ export const getProgramStrategies = async () => {
         const data = await response.json();
         return data.strategies;
     }
+
+    if (!response.ok) {
+        throw new Error(`Failed to fetch strategies: ${response.status} ${response.statusText}`);
+    }
 };
 
 export const createProgramStrategy = async (strategy: ProgramStrategy) => {
@@ -81,7 +85,7 @@ export const getQueries = async (): Promise<Query[]> => {
     }
 
     const data = await response.json();
-    return data.queries.reduce((acc: EnumOptionsObj, cur: Query) => { acc[cur.id] = cur.name; return acc; }, {} as Query);;
+    return data.queries.reduce((acc: EnumOptionsObj, cur: Query) => { acc[cur.id] = cur.name; return acc; }, {} as Query);
 };
 
 export const search = async (searchTerm: string, page: number, count: number): Promise<PaginatedDataResponse<ProgramStrategy>> => {
