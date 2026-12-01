@@ -28,9 +28,10 @@ public partial class MediaImporterBackgroundService(
 
         while (!stoppingToken.IsCancellationRequested)
         {
-            // Create a new scope for database operations
-            using (var scope = _scopeFactory.CreateScope())
+            try
             {
+                await using var scope = _scopeFactory.CreateAsyncScope();
+
                 var libraryService = scope.ServiceProvider.GetRequiredService<ILibraryService>();
                 var mediaItemService = scope.ServiceProvider.GetRequiredService<IMediaItemService>();
                 var settingsService = scope.ServiceProvider.GetRequiredService<ISettingService>();
@@ -51,8 +52,6 @@ public partial class MediaImporterBackgroundService(
 
                 if (targetLibary != null && !targetLibary.IsProcessed)
                 {
-
-
                     var currentMediaItems = mediaItemService.GetMediaItemLibraryID(targetLibary.Id);
 
                     if (targetLibary.Path != null && targetLibary.Path != string.Empty)
@@ -101,6 +100,7 @@ public partial class MediaImporterBackgroundService(
                             )
                         );
 
+                        var filesProcessed = 0;
                         foreach (var importerResult in importerResults)
                         {
                             var mediaInfo = await FFProbe.AnalyseAsync(importerResult.FullPath);
@@ -122,6 +122,13 @@ public partial class MediaImporterBackgroundService(
                             if(needsCropping != null && needsCropping.X > 40) importerResult.HasBlackBars = true;
 
                             mediaItems.Add(importerResult);
+                            
+                            await importStatusService.UpdateStatusAsync(
+                                new ImportStatusDto(
+                                    ImportState.Processing,
+                                    $"Library Id: {targetLibary.Id}, FFMpeg finished processing {++filesProcessed} of {files.Count} files..."
+                                )
+                            );
                         }
                     }
 
@@ -136,16 +143,38 @@ public partial class MediaImporterBackgroundService(
                     _logger.LogInformation("Finished processing Library: {LibraryName}", targetLibary.Name);
 
                     await importStatusService.UpdateStatusAsync(
-                            new ImportStatusDto(
-                                ImportState.Completed,
-                                $"Library Id: {targetLibary.Id} Finished Processing Import"
-                            )
-                        );
+                        new ImportStatusDto(
+                            ImportState.Completed,
+                            $"Library Id: {targetLibary.Id} Finished Processing Import"
+                        )
+                    );
                 }
+            
+            }
+            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+            {
+                _logger.LogInformation("Worker is shutting down gracefully.");
+                break; 
+            }
+            catch (Exception e)
+            {
+                _logger.LogError(e, "Error occurred during media import batch processing");
+                await SafeDelayAsync(TimeSpan.FromSeconds(30), stoppingToken);
             }
 
+            await SafeDelayAsync(TimeSpan.FromMinutes(1), stoppingToken); // Example delay
+        }
+    }
 
-            await Task.Delay(TimeSpan.FromMinutes(1), stoppingToken); // Example delay
+    private static async Task SafeDelayAsync(TimeSpan delay, CancellationToken stoppingToken)
+    {
+        try
+        {
+            await Task.Delay(delay, stoppingToken);
+        }
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        {
+            // Ignore cancellation during delay so the loop exits cleanly
         }
     }
 

@@ -15,9 +15,9 @@ public class SchedulingBackgroundService(IServiceScopeFactory scopeFactory, ILog
     {
         while (!stoppingToken.IsCancellationRequested)
         {
-            // Create a new scope for database operations
-            using (var scope = _scopeFactory.CreateScope())
+            try
             {
+                using var scope = _scopeFactory.CreateAsyncScope();
                 var libraryService = scope.ServiceProvider.GetRequiredService<ILibraryService>();
                 var unprocessedLibraries = libraryService.GetUnprocessedLibraries();
 
@@ -31,8 +31,18 @@ public class SchedulingBackgroundService(IServiceScopeFactory scopeFactory, ILog
                 await ProcessBatch(scope, stoppingToken);
                 await CreateBatches(scope, stoppingToken);
             }
+            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+            {
+                _logger.LogInformation("Worker is shutting down gracefully.");
+                break; 
+            }
+            catch (Exception e)
+            {
+                _logger.LogError(e, "Error occurred during scheduling background service processing");
+                await SafeDelayAsync(TimeSpan.FromSeconds(30), stoppingToken);
+            }
 
-            await Task.Delay(TimeSpan.FromMinutes(1), stoppingToken); // Example delay
+            await SafeDelayAsync(TimeSpan.FromMinutes(1), stoppingToken); // Example delay
         }
     }
 
@@ -192,5 +202,17 @@ public class SchedulingBackgroundService(IServiceScopeFactory scopeFactory, ILog
         }
 
         return;
+    }
+
+    private static async Task SafeDelayAsync(TimeSpan delay, CancellationToken stoppingToken)
+    {
+        try
+        {
+            await Task.Delay(delay, stoppingToken);
+        }
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        {
+            // Ignore cancellation during delay so the loop exits cleanly
+        }
     }
 }
