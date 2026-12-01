@@ -6,7 +6,7 @@ import Container from '@mui/material/Container';
 import { useNavigate } from "react-router-dom";
 
 import type { Transition } from '../types';
-
+import { useSearchParams } from 'react-router';
 import {transitionDefault, fields } from '../fields'
 import { useState } from 'react';
 import { transitionQuerySearchOptions } from '../api/queryOptions';
@@ -20,7 +20,8 @@ const TransitionPage = () => {
     const { mutate: deleteTransition } = useTransitionDeleteHook();
 
     const [search, setSearch] = useState('');
-    const [pageIndex, setPageIndex] = useState(1);
+    const [searchParams, setSearchParams] = useSearchParams({ page: '1' });
+    const pageIndex = Number(searchParams.get('page')) || 1;
     const [pageSize] = useState(18);
 
     const { data: transitions, refetch, isLoading } = useQuery(transitionQuerySearchOptions(search, pageIndex, pageSize));
@@ -46,7 +47,7 @@ const TransitionPage = () => {
     }
     
     const HandlePageIndexChange = (_: React.ChangeEvent<unknown>, value: number) => {
-        setPageIndex(value);
+        setSearchParams({ page: value.toString() });
     }
 
     const paging = {

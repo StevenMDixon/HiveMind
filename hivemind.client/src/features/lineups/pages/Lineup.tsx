@@ -1,7 +1,7 @@
 import {  Container } from "@mui/material";
 import Header from "@/components/Header";
 import CustomTable, { type CellData, type PagingData } from "@/components/CustomTable";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import CustomDialog from '@/components/Dialog';
 import { useState } from 'react';
 import { type CustomFormField } from '@/components/FormFields';
@@ -17,7 +17,8 @@ import { useLineupCreateHook, useLineupDeleteHook } from '../hooks/lineupHooks';
 const LineupView = () => {
 
     const [search, setSearch] = useState('');
-    const [pageIndex, setPageIndex] = useState(1);
+    const [searchParams, setSearchParams] = useSearchParams({ page: '1' });
+    const pageIndex = Number(searchParams.get('page')) || 1;
     const [pageSize] = useState(18);
 
     const { data: lineups, refetch: refectchLineups, isLoading } = useQuery(lineupQuerySearchOptions(search, pageIndex, pageSize));
@@ -55,8 +56,10 @@ const LineupView = () => {
     
     const HandlePageIndexChange = (_: React.ChangeEvent<unknown>, value: number) => {
         console.log(value);
-        setPageIndex(value);
+        setSearchParams({ page: value.toString() });
     }
+
+    
 
     const paging = {
         currentPage: pageIndex,
@@ -65,8 +68,10 @@ const LineupView = () => {
         changePage: HandlePageIndexChange
      } as PagingData;
 
+     console.log(paging)
+
     const fields = [
-        { name: 'name', Display: "Name", type: "Text", initialValue: lineupDefault.name },
+        { name: 'name', display: "Name", type: "Text", initialValue: lineupDefault.name },
         { name: 'startTime', display: "Start Time", type: "Text", initialValue: lineupDefault.startTime },
     ] as CustomFormField[];
 

@@ -8,15 +8,19 @@ import type { Media, Show } from '../types';
 import { useQuery } from '@tanstack/react-query';
 import { mediaQuerySearchOptions } from '../api/queryOptions';
 
+import { useSearchParams } from 'react-router';
+
 const MediaPage = () => {
+    const [searchParams, setSearchParams] = useSearchParams({ page: '1' });
 
     const [search, setSearch] = useState('');
-    const [pageIndex, setPageIndex] = useState(1);
     const [pageSize] = useState(18);
         
     const navigate = useNavigate();
 
-    const { data: media, refetch: refetchMedia, isLoading } = useQuery(mediaQuerySearchOptions(search, pageIndex, pageSize));
+    const pageNumber = Number(searchParams.get('page')) || 1;
+
+    const { data: media, refetch: refetchMedia, isLoading } = useQuery(mediaQuerySearchOptions(search, pageNumber, pageSize));
 
     const handleRetry = () => {
         refetchMedia();
@@ -28,11 +32,11 @@ const MediaPage = () => {
     
     const HandlePageIndexChange = (_: React.ChangeEvent<unknown>, value: number) => {
         console.log(value);
-        setPageIndex(value);
+        setSearchParams({ page: value.toString() });
     }
 
     const paging = {
-        currentPage: pageIndex,
+        currentPage: pageNumber,
         dataTotal: media?.dataCount,
         pageSize: pageSize,
         changePage: HandlePageIndexChange

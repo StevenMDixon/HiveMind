@@ -1,5 +1,6 @@
 import Container from '@mui/material/Container';
 import { useNavigate } from "react-router-dom";
+import { useSearchParams } from 'react-router';
 import { useState } from 'react';
 import Header from '@/components/Header';
 import CustomTable, { type CellData, type PagingData } from '@/components/CustomTable';
@@ -21,12 +22,14 @@ const LibraryPage = () => {
         queryFn: getImportStatus,
     });
 
+    const [searchParams, setSearchParams] = useSearchParams({ page: '1' });
+
     const [search, setSearch] = useState('');
-    const [pageIndex, setPageIndex] = useState(1);
     const [pageSize] = useState(18);
 
+    const pageNumber = Number(searchParams.get('page')) || 1;
 
-    const { data: libraries, refetch: refetchLibraries, isLoading } = useQuery(libraryQuerySearchOptions(search, pageIndex, pageSize));
+    const { data: libraries, refetch: refetchLibraries, isLoading } = useQuery(libraryQuerySearchOptions(search, pageNumber, pageSize));
     const { data: libraryTypes } = useQuery(libraryTypesQueryOptions());
 
     const navigate = useNavigate();
@@ -70,11 +73,11 @@ const LibraryPage = () => {
     }
     
     const HandlePageIndexChange = (_: React.ChangeEvent<unknown>, value: number) => {
-        setPageIndex(value);
+        setSearchParams({ page: value.toString() });
     }
 
     const paging = {
-        currentPage: pageIndex,
+        currentPage: pageNumber,
         dataTotal: libraries?.dataCount,
         pageSize: pageSize,
         changePage: HandlePageIndexChange

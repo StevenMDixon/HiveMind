@@ -151,5 +151,6 @@ export const search = async (searchTerm: string, page: number, count: number): P
     }
 
     const data = await response.json();
+    console.log(data)
     return {data: data.lineups, dataCount: data.dataCount} as PaginatedDataResponse<Lineup>;
 };

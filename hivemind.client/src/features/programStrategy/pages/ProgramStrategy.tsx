@@ -7,7 +7,7 @@ import { type CustomFormField } from '@/components/FormFields';
 import CustomDialog from '@/components/Dialog';
 import { useState } from 'react';
 import type { ProgramStrategy } from '../types';
-
+import { useSearchParams } from 'react-router';
 import { programStrategyQuerySearchOptions } from '../api/queryOptions';
 import { useQuery } from '@tanstack/react-query';
 
@@ -16,7 +16,8 @@ import { useProgramStrategyCreateHook, useProgramStrategyDeleteHook } from '../h
 const ProgramStrategyPage = () => {
 
     const [search, setSearch] = useState('');
-    const [pageIndex, setPageIndex] = useState(1);
+    const [searchParams, setSearchParams] = useSearchParams({ page: '1' });
+    const pageIndex = Number(searchParams.get('page')) || 1;
     const [pageSize] = useState(18);
 
     const { data: programStrategies, refetch: refetchProgramStrategies, isLoading } = useQuery(programStrategyQuerySearchOptions(search, pageIndex, pageSize));
@@ -61,7 +62,7 @@ const ProgramStrategyPage = () => {
     
     const HandlePageIndexChange = (_: React.ChangeEvent<unknown>, value: number) => {
         console.log(value);
-        setPageIndex(value);
+        setSearchParams({ page: value.toString() });
     }
 
     const paging = {

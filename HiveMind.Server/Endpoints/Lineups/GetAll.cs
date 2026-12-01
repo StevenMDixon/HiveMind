@@ -11,7 +11,7 @@ public static class GetAll
     }
 
     public record Lineup(int Id, string Name, TimeOnly StartTime);
-    public record GetAllLineupsResponse(List<Lineup> Lineups);
+    public record GetAllLineupsResponse(List<Lineup> Lineups, int CurrentPage, int PageSize, int DataCount);
 
     public record Parameters(
        string? Search,
@@ -32,6 +32,11 @@ public static class GetAll
         var m = (pageSize * currentPage);
         lineups = lineups.Skip((pageSize * (currentPage - 1))).Take(pageSize);
 
-        return TypedResults.Ok(new GetAllLineupsResponse(lineups.Select(x => new Lineup(x.Id, x.Name, x.StartTime)).ToList()));
+        return TypedResults.Ok(new GetAllLineupsResponse(
+            lineups.Select(x => new Lineup(x.Id, x.Name, x.StartTime)).ToList(),
+            currentPage,
+            pageSize,
+            dataCount
+        ));
     }
 }
