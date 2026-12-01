@@ -14,13 +14,17 @@ export const getLineup = async (id: number) => {
 }
 
 export const updateLineup = async (lineup: Lineup) => {
-    const result = await fetch('/api/lineups/' + lineup.id, {
+    const response = await fetch('/api/lineups/' + lineup.id, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...lineup }),
     });
 
-    return result;
+    if (!response.ok) {
+        throw new Error(`Failed to update lineup: ${response.status} ${response.statusText}`);
+    }
+
+    return response;
 }
 
 export const getLineups = async (): Promise<Lineup[]> => {
@@ -35,35 +39,59 @@ export const getLineups = async (): Promise<Lineup[]> => {
 };
 
 export const createLineup = async (lineup: Lineup) => {
-    return await fetch('/api/lineups', {
+    const response =  await fetch('/api/lineups', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...lineup }),
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to create lineup: ${response.status} ${response.statusText}`);
+    }
+
+    return response;
 }
 
 export const deleteLineup = async (id: number) => {
-    return await fetch('/api/lineups/' + id, {
+    const response = await fetch('/api/lineups/' + id, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' }
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to delete lineup: ${response.status} ${response.statusText}`);
+    }
+
+    return response;
 }
 
 
 export const createLineupItem = async(lineupItem: LineupItem) => {
-    return await fetch('/api/lineupitems', {
+    const response = await fetch('/api/lineupitems', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...lineupItem }),
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to create lineup item: ${response.status} ${response.statusText}`);
+    }
+
+    return response;
 }
 
 export const updateLineupItem = async (lineupItem: LineupItem) => {
-    return await fetch('/api/lineupitems/' + lineupItem.id, {
+    const response = await fetch('/api/lineupitems/' + lineupItem.id, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...lineupItem }),
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to update lineup item: ${response.status} ${response.statusText}`);
+    }
+
+    return response;
 }
 
 export const getLineupItem = async (id: number): Promise<LineupItem> => {
@@ -109,7 +137,6 @@ export const getPadToOptions = async (): Promise<EnumOptionsObj> => {
     const data = await response.json();
     return data.options
 };
-
 
 
 export const search = async (searchTerm: string, page: number, count: number): Promise<PaginatedDataResponse<Lineup>> => {

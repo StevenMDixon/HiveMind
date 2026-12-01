@@ -3,6 +3,11 @@ import type { Station } from '../types';
 
 export const getStation = async (id: string): Promise<Station> => {
     const response = await fetch('/api/stations/' + id);
+    
+    if (!response.ok) {
+        throw new Error(`Failed to fetch station: ${response.status} ${response.statusText}`);
+    }
+
     const data = await response.json();
 
     return data.station;
@@ -10,32 +15,55 @@ export const getStation = async (id: string): Promise<Station> => {
 
 export const getStations = async (): Promise<Station[]> => {
     const response = await fetch('/api/stations');
+
+    if (!response.ok) {
+        throw new Error(`Failed to fetch stations: ${response.status} ${response.statusText}`);
+    }
+
     const data = await response.json();
 
     return data.stations;
 };
 
 export const updateStation = async(station: Station) => {
-    return await fetch('/api/stations/' + station.id, {
+    const results = await fetch('/api/stations/' + station.id, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...station }),
     });
+
+    if (!results.ok) {
+        throw new Error(`Failed to update station: ${results.status} ${results.statusText}`);
+    }
+
+    return results;
 }
 
 export const createStation = async (station: Station) => {
-    return await fetch('/api/stations', {
+    const response = await fetch('/api/stations', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...station }),
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to create station: ${response.status} ${response.statusText}`);
+    }
+
+    return response;
 }
 
 export const deleteStation = async (stationId: number) => {
-    return await fetch(`/api/stations/${stationId}`, {
+    const response = await fetch(`/api/stations/${stationId}`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' }
     });
+    
+    if (!response.ok) {
+        throw new Error(`Failed to delete station: ${response.status} ${response.statusText}`);
+    }
+
+    return response;
 }
 
 

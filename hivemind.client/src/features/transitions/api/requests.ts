@@ -7,6 +7,10 @@ export const getTransition = async (id: string): Promise<Transition> => {
     const response = await fetch(Route + id);
     const data = await response.json();
 
+    if (!response.ok) {
+        throw new Error(`Failed to fetch transition: ${response.status} ${response.statusText}`);
+    }
+
     return data;
 };
 
@@ -14,30 +18,52 @@ export const getTransitions = async (): Promise<Transition[]> => {
     const response = await fetch(Route);
     const data = await response.json();
 
+    if (!response.ok) {
+        throw new Error(`Failed to fetch transitions: ${response.status} ${response.statusText}`);
+    }
+
     return data.transitions;
 };
 
 export const updateTransitions = async(transition: Transition) => {
-    return await fetch(Route, {
+    const response = await fetch(Route, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...transition }),
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to update transition: ${response.status} ${response.statusText}`);
+    }
+
+    return response;
 }
 
 export const createTransitions = async (transition: Transition) => {
-    return await fetch(Route, {
+    const response = await fetch(Route, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...transition }),
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to create transition: ${response.status} ${response.statusText}`);
+    }
+
+    return response;
 }
 
 export const deleteTransitions = async (transitionId: number) => {
-    return await fetch(Route + transitionId, {
+    const response = await fetch(Route + transitionId, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' }
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to delete transition: ${response.status} ${response.statusText}`);
+    }
+
+    return response;
 }
 
 export const search = async (searchTerm: string, page: number, count: number): Promise<PaginatedDataResponse<Transition>> => {

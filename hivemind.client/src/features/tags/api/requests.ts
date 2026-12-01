@@ -12,7 +12,7 @@ export const getTags = async (): Promise<Tag[]> => {
         return data.tags;
     }
 
-    return [];
+    throw new Error(`Failed to fetch tag: ${response.status} ${response.statusText}`);
 }
 
 export const getTag = async (id: string | undefined): Promise<Tag> => {
@@ -33,6 +33,10 @@ export const createTag = async(tagInputs: Tag) => {
         body: JSON.stringify(tagInputs),
     });
 
+    if (!response.ok) {
+        throw new Error(`Failed to create tag: ${response.status} ${response.statusText}`);
+    }
+
     return response;
 }
 
@@ -43,6 +47,10 @@ export const updateTag = async (item: Tag) => {
         body: JSON.stringify(item),
     });
 
+    if (!result.ok) {
+        throw new Error(`Failed to update tag: ${result.status} ${result.statusText}`);
+    }
+
     return result;
 }
 
@@ -51,6 +59,10 @@ export const deleteTag = async(item: Tag) => {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' }
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to delete tag: ${response.status} ${response.statusText}`);
+    }
 
     return response;
 }

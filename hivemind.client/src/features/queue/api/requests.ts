@@ -12,8 +12,8 @@ export const getQueues = async (): Promise<QueueItem[]> => {
         const data = await response.json();
         return data.queues;
     }
-
-    return [];
+    
+    throw new Error(`Failed to fetch queues: ${response.status} ${response.statusText}`);
 }
 
 export const getMedia = async (id: string): Promise<Media> => {
@@ -66,11 +66,17 @@ export const getCategory = async (): Promise<CategoryItem[]> => {
 };
 
 export const updateTags = async (media: Media) => {
-    return await fetch('/api/mediaitems/' + media.id, {
+    const response = await fetch('/api/mediaitems/' + media.id, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tags: media.tags }),
     });
+
+    if (!response.ok) {
+        throw new Error(`Failed to update tags: ${response.status} ${response.statusText}`);
+    }
+
+    return response;
 }
 
 const tagUrl = '/api/tags';
@@ -83,5 +89,5 @@ export const getTags = async (): Promise<Tag[]> => {
         return data.tags;
     }
 
-    return [];
+    throw new Error(`Failed to fetch tags: ${response.status} ${response.statusText}`);
 }
