@@ -4,7 +4,7 @@ import CustomTable, { type CellData, type PagingData } from '@/components/Custom
 import Header from '@/components/Header';
 import CustomDialog from '@/components/Dialog';
 import { type CustomFormField } from '@/components/FormFields';
-
+import { useSearchParams } from 'react-router';
 import { useNavigate } from "react-router-dom";
 
 import type { Query } from '../types'
@@ -15,8 +15,11 @@ import { useQueryCreateHook, useQueryDeleteHook } from '../hooks/queryHooks';
 
 const QueryPage = () => {
     const [search, setSearch] = useState('');
-    const [pageIndex, setPageIndex] = useState(1);
     const [pageSize] = useState(18);
+
+    const [searchParams, setSearchParams] = useSearchParams({ page: '1' });
+
+    const pageIndex = Number(searchParams.get('page')) || 1;
 
     const { data: queries, refetch: refectchQueries, isLoading } = useQuery(queryQuerySearchOptions(search, pageIndex, pageSize));
 
@@ -56,7 +59,7 @@ const QueryPage = () => {
     }
 
     const HandlePageIndexChange = (_: React.ChangeEvent<unknown>, value: number) => {
-        setPageIndex(value);
+        setSearchParams({ page: value.toString() });
     }
 
     const paging = {

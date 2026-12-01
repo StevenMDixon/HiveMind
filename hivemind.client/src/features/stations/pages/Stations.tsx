@@ -6,7 +6,7 @@ import Container from '@mui/material/Container';
 import { useNavigate } from "react-router-dom";
 
 import type { Station } from '../types';
-
+import { useSearchParams } from 'react-router';
 import {stationDefault, fields } from '../fields'
 import { useState } from 'react';
 import { stationsQuerySearchOptions } from '../api/queryOptions';
@@ -19,7 +19,8 @@ const StationPage = () => {
     const { mutate: deleteStation } = useStationDeleteHook();
 
     const [search, setSearch] = useState('');
-    const [pageIndex, setPageIndex] = useState(1);
+    const [searchParams, setSearchParams] = useSearchParams({ page: '1' });
+    const pageIndex = Number(searchParams.get('page')) || 1;
     const [pageSize] = useState(18);
 
     const { data: stations, refetch, isLoading } = useQuery(stationsQuerySearchOptions(search, pageIndex, pageSize));
@@ -46,7 +47,7 @@ const StationPage = () => {
     }
     
     const HandlePageIndexChange = (_: React.ChangeEvent<unknown>, value: number) => {
-        setPageIndex(value);
+        setSearchParams({ page: value.toString() });
     }
 
     const paging = {

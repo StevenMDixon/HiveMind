@@ -5,7 +5,7 @@ import { tagQuerySearchOptions, categoryQueryOptions } from '../api/queryOptions
 
 import EditingGrid from '@/components/EditingGrid';
 import { type EditingGridColumns } from '@/components/EditingGrid';
-
+import { useSearchParams } from 'react-router';
 import Container from '@mui/material/Container';
 import Header from '@/components/Header';
 import SearchIcon from '@mui/icons-material/Search';
@@ -19,7 +19,8 @@ import TagCreateDialog from '../components/TagCreateDialog';
 
 const Tags = () => {
     const [search, setSearch] = useState('');
-    const [pageIndex, setPageIndex] = useState(1);
+    const [searchParams, setSearchParams] = useSearchParams({ page: '1' });
+    const pageIndex = Number(searchParams.get('page')) || 1;
     const [pageSize] = useState(20);
 
     const { mutate: saveTag } = useTagUpdateHook();
@@ -51,8 +52,7 @@ const Tags = () => {
     }
     
     const HandlePageIndexChange = (_: React.ChangeEvent<unknown>, value: number) => {
-        console.log(value);
-        setPageIndex(value);
+        setSearchParams({ page: value.toString() });
     }
 
     const HandleCreateTag = (tag: Tag) => {

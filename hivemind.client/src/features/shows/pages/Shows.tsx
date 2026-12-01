@@ -2,7 +2,7 @@ import Container from '@mui/material/Container';
 import Header from '@/components/Header';
 import CustomTable, { type CellData, type PagingData } from '@/components/CustomTable';
 import { useNavigate } from "react-router-dom";
-
+import { useSearchParams } from 'react-router';
 import type { Show } from '../types';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -10,7 +10,8 @@ import { showQuerySearchOptions } from '../api/queryOptions';
 
 const ShowsPage = () => {
     const [search, setSearch] = useState('');
-    const [pageIndex, setPageIndex] = useState(1);
+    const [searchParams, setSearchParams] = useSearchParams({ page: '1' });
+    const pageIndex = Number(searchParams.get('page')) || 1;
     const [pageSize] = useState(18);
     
     const navigate = useNavigate();
@@ -37,7 +38,7 @@ const ShowsPage = () => {
     
     const HandlePageIndexChange = (_: React.ChangeEvent<unknown>, value: number) => {
         console.log(value);
-        setPageIndex(value);
+        setSearchParams({ page: value.toString() });
     }
 
     const paging = {
