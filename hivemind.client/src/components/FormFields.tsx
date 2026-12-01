@@ -80,13 +80,13 @@ const CreateFields = ({ field, index, disableLabels, fullWidth, handle }: Create
         )
         case 'Switch': return (
             <FormControlLabel control={
-                <Switch  onChange={(e) => handle({name: e.target.name, type: e.target.type, value: e.target.value})} checked={field.initialValue as boolean} name={field.name} />
+                <Switch  onChange={(e) => handle({name: e.target.name, type: e.target.type, value: e.target.checked})} checked={field.initialValue as boolean} name={field.name} />
             }
                 label={field.display ? field.display : field.name}  />
         )
         case 'Checkbox': return (
             <FormControlLabel control={
-                <Checkbox onChange={(e) => handle({name: e.target.name, type: e.target.type, value: e.target.value})} checked={field.initialValue as boolean} name={field.name} />
+                <Checkbox onChange={(e) => handle({name: e.target.name, type: e.target.type, value: e.target.checked})} checked={field.initialValue as boolean} name={field.name} />
             }
             label={field.display ? field.display : field.name} />
         )
@@ -195,17 +195,7 @@ const CustomFormFields = ({ fields, handleInputChanges, wrapper, disableLabels, 
         event: ChangeEvent
     ) => {
         const name = event.name;
-        let value;
-        
-        
-
-        if (['switch', 'checkbox'].includes(event.type)) {
-            value = event.value;
-        } else {
-            value = event.value;
-        }
-
-        console.log(value)
+        let value = event.value;
 
         handleInputChanges({ name, value });
     };
