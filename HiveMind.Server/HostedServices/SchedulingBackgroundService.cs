@@ -23,7 +23,9 @@ public class SchedulingBackgroundService(IServiceScopeFactory scopeFactory, ILog
 
                 if (unprocessedLibraries != null && unprocessedLibraries.Any())
                 {
-                    return; // Skip processing if there are unprocessed libraries
+                    _logger.LogInformation("Skipping processing due to unprocessed libraries.");
+                    await SafeDelayAsync(TimeSpan.FromSeconds(30), stoppingToken);
+                    continue; // Skip processing if there are unprocessed libraries
                 }
 
                 await CleanupSchedules(scope, stoppingToken);
@@ -40,6 +42,7 @@ public class SchedulingBackgroundService(IServiceScopeFactory scopeFactory, ILog
             {
                 _logger.LogError(e, "Error occurred during scheduling background service processing");
                 await SafeDelayAsync(TimeSpan.FromSeconds(30), stoppingToken);
+                continue;
             }
 
             await SafeDelayAsync(TimeSpan.FromMinutes(1), stoppingToken); // Example delay

@@ -31,7 +31,7 @@ public class SqliteDBContext(DbContextOptions<SqliteDBContext> options) : DbCont
     {
         modelBuilder.Entity<Settings>().HasData(
             new Settings { Id = 1, Name = "Import_Location", Value = "/" },
-            new Settings { Id = 2, Name = "Export_Location", Value = "/" },
+            new Settings { Id = 2, Name = "Export_Location", Value = "./" },
             new Settings { Id = 3, Name = "Bump In Tag", Value = "In" },
             new Settings { Id = 4, Name = "Bump Out Tag", Value = "Out" },
             new Settings { Id = 5, Name = "Bump Generic Tag", Value = "Generic" },

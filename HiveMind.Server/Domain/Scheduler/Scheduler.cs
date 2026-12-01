@@ -35,7 +35,7 @@ public class Scheduler(IServiceProvider serviceProvider, ScheduleDataProvider sc
     {
         if (lineUpId == 0) return;
         
-        var lineupService = _serviceProvider.GetRequiredService<LineupService>();
+        var lineupService = _serviceProvider.GetRequiredService<ILineupService>();
          
         var lineup = lineupService.GetById(lineUpId);
 
@@ -44,7 +44,7 @@ public class Scheduler(IServiceProvider serviceProvider, ScheduleDataProvider sc
         if (lineup != null)
         {
             options.Converters.Add(new JsonStringEnumConverter());
-
+            
             scheduleNodes.AddRange(JsonSerializer.Deserialize<List<INode>>(lineup.JsonData, options) ?? [.. new List<INode>()]);
         }
 
@@ -64,7 +64,7 @@ public class Scheduler(IServiceProvider serviceProvider, ScheduleDataProvider sc
                     ProgramStrategyId = programStrategyID
                 };
 
-                var scheduleService = _serviceProvider.GetRequiredService<ScheduleService>();
+                var scheduleService = _serviceProvider.GetRequiredService<ISchedulingService>();
 
                 scheduleService.Create(scheduleResult);
             }
@@ -105,7 +105,7 @@ public class Scheduler(IServiceProvider serviceProvider, ScheduleDataProvider sc
     {
         var currentDate = DateTime.Today;
 
-        var programEventService = _serviceProvider.GetRequiredService<ProgramEventService>();
+        var programEventService = _serviceProvider.GetRequiredService<IProgramEventService>();
         var upcomingEvents = programEventService.GetUpComingEvents(programStrategyID, currentDate);
 
         return [.. upcomingEvents.Select(e => new QueryIdDataSource() {Id = e.QueryId})];
