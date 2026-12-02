@@ -5,7 +5,7 @@ import type { EnumOptionsObj } from '@/utilities/types';
 import CustomForm from '../../../components/CustomForm';
 import { type CustomFormField } from '../../../components/FormFields';
 import { useShowUpdateHook } from '../hooks/showHooks';
-
+import { useNavigate } from "react-router-dom";
 
 interface ShowEditLayoutProps {
     show: Show,
@@ -13,10 +13,17 @@ interface ShowEditLayoutProps {
 }
 
 const ShowEditLayout = ({ show, ratings }: ShowEditLayoutProps) => {
-    const { mutate: updateShow } = useShowUpdateHook();
+    const { mutateAsync: updateShow } = useShowUpdateHook();
+    const navigate = useNavigate();
 
     const handleSaveShow = async (show: Show) => {
-        updateShow(show);
+        try {
+            await updateShow(show);
+            navigate(-1);
+        }
+        catch (error) {
+            console.error(error);
+        }
     }
 
     const fields = [

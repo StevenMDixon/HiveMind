@@ -14,6 +14,7 @@ import type { EnumOptionsObj } from '@/utilities/types';
 import EditingGrid, { type EditingGridColumns } from '@/components/EditingGrid';
 import { lineupSelectionTypesQueryOptions, lineupsQueryOptions, queriesQueryOptions} from '../api/queryOptions'
 import { useQuery } from '@tanstack/react-query';
+import { useNavigate } from "react-router-dom";
 
 
 interface ProgramStrategyLayoutProps {
@@ -22,7 +23,8 @@ interface ProgramStrategyLayoutProps {
 
 const ProgramStrategyLayout = ({ strategy }: ProgramStrategyLayoutProps) => {
 
-    const { mutate: saveStrategy } = useProgramStrategyUpdateHook();
+    const { mutateAsync: saveStrategy } = useProgramStrategyUpdateHook();
+    const navigate = useNavigate();
 
     const { data: selectionTypes, isLoading: lineupTypesLoading } = useQuery(lineupSelectionTypesQueryOptions());
     const { data: availableLineups, isLoading: lineupsLoading } = useQuery(lineupsQueryOptions());
@@ -52,7 +54,7 @@ const ProgramStrategyLayout = ({ strategy }: ProgramStrategyLayoutProps) => {
         { name: 'lastScheduleDate', display: "Last Scheduled Date", type: "Date", initialValue: strategy.lastScheduleDate }
     ] as CustomFormField[];
 
-    const saveProgramStrategy = (e: ProgramStrategy) => {
+    const saveProgramStrategy = async (e: ProgramStrategy) => {
         const newData = {
             id: e.id,
             name: e.name,
@@ -63,7 +65,13 @@ const ProgramStrategyLayout = ({ strategy }: ProgramStrategyLayoutProps) => {
             programStrategyEvents: events
         } as ProgramStrategy
 
-        saveStrategy(newData);
+        try {
+            await saveStrategy(newData);
+            navigate(-1);
+        }
+        catch (error) {
+            console.error(error);
+        }
     }
 
     const removeLineup = (item: ProgramStrategyLineup) => {
