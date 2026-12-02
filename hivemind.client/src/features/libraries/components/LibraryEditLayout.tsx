@@ -6,6 +6,8 @@ import CustomForm from '../../../components/CustomForm';
 import { type CustomFormField } from '../../../components/FormFields';
 import { useLibraryUpdateHook } from '../hooks/libraryHooks';
 
+import { useNavigate } from "react-router-dom";
+
 
 interface LibraryEditLayoutProps {
     library: Library
@@ -13,10 +15,17 @@ interface LibraryEditLayoutProps {
 }
 
 const LibraryEditLayout = ({ library, libraryTypes }: LibraryEditLayoutProps) => {
-    const { mutate: updateLibrary } = useLibraryUpdateHook();
+    const { mutateAsync: updateLibrary } = useLibraryUpdateHook();
+    const navigate = useNavigate();
 
     const handleSaveLibrary = async (item: Library) => {
-        updateLibrary(item);
+        try {
+            await updateLibrary(item);
+            navigate(-1);
+        }
+        catch (error) {
+            console.error(error);
+        }
     }
 
     console.log(libraryTypes, library.type)

@@ -9,6 +9,7 @@ import { fields } from '../fields';
 import { useQuery } from '@tanstack/react-query';
 
 import { useTransitionUpdateHook } from '../hooks/transitionHooks';
+import { useNavigate } from "react-router-dom";
 import { slotTypeQueryOptions } from '../api/queryOptions';
 import EditingGrid, { type EditingGridColumns } from "../../../components/EditingGrid";
 
@@ -18,7 +19,8 @@ interface TransitionEditLayoutProps {
 
 const TransitionEditLayout = ({ transitionData }: TransitionEditLayoutProps) => {
 
-    const { mutate: updateTransition } = useTransitionUpdateHook();
+    const { mutateAsync: updateTransition } = useTransitionUpdateHook();
+    const navigate = useNavigate();
 
     const [slotData, setSlotData] = useState<TemplateSlot[]>(transitionData.slots.sort((a, b) => a.index - b.index));
 
@@ -27,7 +29,13 @@ const TransitionEditLayout = ({ transitionData }: TransitionEditLayoutProps) => 
     const handleSaveTransition = async (item: Transition) => {
         const newItem = { ...item };
         newItem.slots = [...slotData].map(x => { return { ...x, id: x.id < 0 ? 0 : x.id}});
-        updateTransition(newItem);
+        try {
+            await updateTransition(newItem);
+            navigate(-1);
+        }
+        catch (error) {
+            console.error(error);
+        }
     }
 
     const formatSlotType = (id: number) => {

@@ -23,7 +23,8 @@ interface LineupDataWrapperProps {
 
 const LineupDataWrapper = ({ lineup }: LineupDataWrapperProps) => {
 
-    const { mutate: updateLineup } = useLineupUpdateHook();
+    const { mutateAsync: updateLineup } = useLineupUpdateHook();
+    const navigate = useNavigate();
 
     const [jsonData, setJsonData] = useState(lineup.jsonData ?? '');
 
@@ -41,7 +42,13 @@ const LineupDataWrapper = ({ lineup }: LineupDataWrapperProps) => {
             jsonData: jsonData
         } as Lineup;
 
-        updateLineup(newlineup);
+        try {
+            await updateLineup(newlineup);
+            navigate(-1);
+        }
+        catch (error) {
+            console.error(error);
+        }
     }
 
     return (
