@@ -2,51 +2,8 @@
 Under construction.
 
 # Things to do:
-
-## Front end
-1. Add by library filter param to media page
-2. Add category filter to tags page
-3. Add 
-
-## Singal R implementation for Hosted Services
-1. Scheduler should display a notification when scheduling?
-
-## Scheduler
-1. Fix Generic Bumps as fallback...
-2. Figure out how Up Next should work...
-3. Regenerate a schedule from a specific date (Technically can be done from program last scheduled day)
-
 eventually pull a random schedule from http://cnas.fandom.com/wiki/January_2,_2000 ?
 and play the whole thing... I would have to figure out how to create blocks programmatically...
-
-## Lineups
-1. Visual Editor
-2. JSON validation
-
-Apply lineup change to current schedules...?
-
-## Commerical Podding
-1. Define and use pods as queries for filler... or is this just a set of tags?...
-
-## Daypart management
-1. Need to define day part timings.
-    - morning, afternoon, primetime, overnight
-    - is this per station? probably...
-
-## Integrations
-1. ErsaztTV Next (create the schedule need), add it as drone type?, Need to create an EPG generator for this
-
-## Current Issues & Needed Upgrades
-1. If our services error for any reason the stop with no restart strat...
-    Need to implement a backoff strategy that turns off what ever program strategy... and errors the db entries
-2. Form Validiation is lacking multiple spots
-3. Testing for Schedule Retrieval
-    - Query Composition
-    - Data Retrievers
-    - Slots
-    - 
-
-
 
 # Running locally
 

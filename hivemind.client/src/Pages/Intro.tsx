@@ -55,40 +55,6 @@ function Intro() {
                   </Paper>
               </Stack>
           </Box>
-          <Box sx={{ mt: 4 }} >
-              <Typography sx={{ m: 2 }} variant="h6" align="center" >
-                Features Coming Soon:
-              </Typography>
-              <Stack direction="row" justifyContent="space-around">
-                  <Paper>
-                      <Typography  sx={{ m: 2 }}>
-                          Commercial Enhancements
-                      </Typography>
-                      <ul>
-                          <li>Day Parting</li>
-                      </ul>
-                  </Paper>
-                  <Paper>
-                      <Typography sx={{ m: 2 }}>
-                          Scheduling Enhancements
-                      </Typography>
-                      <ul>
-                          <li>Events</li>
-                      </ul>
-                  </Paper>
-                  <Paper>
-                      <Typography sx={{ m: 2 }}>
-                          Orcheration Enhancements
-                      </Typography>
-                      <ul>
-                          <li>Drones - RPI/Linux/Windows</li>
-                          <li>Integrations - Ersatz Next</li>
-                      </ul>
-                  </Paper>
-
-              </Stack>
-              
-          </Box>
       </Container>
   );
 }
