@@ -1,4 +1,5 @@
 ﻿using HiveMind.Server.Domain.Enums;
+using HiveMind.Server.Entities;
 using HiveMind.Server.Services;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -12,11 +13,16 @@ public class Get
         app.MapGet("/{id:int}", Handle).WithName("GetProgramStrategyById");
     }
 
-    public record ProgramStrategy(int Id, string Name, int AdvancedDays, bool Active, DateOnly? LastScheduleDate, List<StrategyLineup> ProgramStrategyItems, List<StrategyEvent> ProgramStrategyEvents);
+    public record ProgramStrategy(int Id, string Name, int AdvancedDays, bool Active, DateOnly? LastScheduleDate, 
+    List<StrategyLineup> ProgramStrategyItems, 
+    List<StrategyEvent> ProgramStrategyEvents,
+    List<StrategyRotation> ProgramStrategyRotations);
 
     public record StrategyLineup(int Id, int ProgramStrategyId, int? LineUpId, LineupSelectionType SelectionType, String SelectionOption);
 
     public record StrategyEvent(int Id, string Name, int ProgramStrategyId, int PromoDays, int QueryId, DateOnly EventDate);
+
+    public record StrategyRotation(int Id, string Name, int? ShowId, int? Season, DateOnly StartDate, RecurrenceType Recurrence, int Interval);
 
     public static Results<Ok<ProgramStrategy>, NotFound<string>> Handle(IProgramStrategyService programStrategyService, [FromRoute] int id)
     {
@@ -31,8 +37,9 @@ public class Get
                 strategy.Active,
                 strategy.LastScheduleDate,
                 strategy.Lineups?.Select(x => new StrategyLineup(x.Id, x.ProgramStrategyId!.Value, x.LineupId, x.SelectionType, x.SelectionOption)).ToList() ?? [],
-                strategy.Events?.Select(x => new StrategyEvent(x.Id, x.Name, x.ProgramStrategyId!.Value, x.PromoDays, x.QueryId, x.EventDate)).ToList() ?? []
-                ));
+                strategy.Events?.Select(x => new StrategyEvent(x.Id, x.Name, x.ProgramStrategyId!.Value, x.PromoDays, x.QueryId, x.EventDate)).ToList() ?? [],
+                strategy.Rotations?.Select(x => new StrategyRotation(x.Id, x.Name, x.ShowId, x.Season, x.StartDate, x.Recurrence, x.Interval)).ToList() ?? []
+            ));
         }
 
         return TypedResults.NotFound($"A strategy with the ID: {id} was not found.");

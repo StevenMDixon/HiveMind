@@ -1,6 +1,8 @@
+import type { Show } from "@/features/shows/types";
 import type { EnumOptionsObj } from "../../../components/FormFields";
 import type PaginatedDataResponse from "../../../utilities/PaginatedData";
 import type { ProgramStrategy, Lineup, Query } from "../types";
+import { toEnumOptions } from "@/utilities/FormOptionsMapper";
 
 
 
@@ -47,6 +49,9 @@ export const deleteProgramStrategy = async (strategyId: number) => {
 };
 
 export const updateProgramStrategy = async (strategy: ProgramStrategy) => {
+
+
+    
 
     const result = await fetch('/api/strategies/' + strategy.id, {
         method: 'PUT',
@@ -101,4 +106,26 @@ export const search = async (searchTerm: string, page: number, count: number): P
 
     const data = await response.json();
     return {data: data.strategies, dataCount: data.dataCount} as PaginatedDataResponse<ProgramStrategy>;
+};
+
+export const getShowsList = async (): Promise<EnumOptionsObj> => {
+    const response = await fetch('/api/shows');
+
+    if (response.ok) {
+        const data = await response.json() as { shows: Show[] };
+        return toEnumOptions(data.shows, "id", "name");
+    }
+    
+    throw new Error(`Failed to fetch shows: ${response.status} ${response.statusText}`);
+};
+    
+export const getRecurrenceOptions = async (): Promise<EnumOptionsObj> => {
+    const response = await fetch('/api/enums/recurrence-options');
+
+    if (response.ok) {
+        const data = await response.json();
+        return data.types;
+    }
+
+    throw new Error(`Failed to fetch recurrence options: ${response.status} ${response.statusText}`);
 };

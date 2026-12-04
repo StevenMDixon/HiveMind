@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query';
-import { getProgramStrategy, getProgramStrategies, getLineupSelectionTypes, getLineups, search, getQueries } from './requests';
+import { getProgramStrategy, getProgramStrategies, getLineupSelectionTypes, getLineups, search, getQueries, getShowsList, getRecurrenceOptions } from './requests';
 import { strategyKeys } from './queryKeys';
 
 export const programStrategyQueryOptions = () => {
@@ -41,5 +41,19 @@ export const programStrategyQuerySearchOptions = (searchTerm: string, page: numb
     return queryOptions({
         queryKey: [...strategyKeys.all, searchTerm, page, count],
         queryFn: () => search(searchTerm, page, count)
+    });
+}
+
+export const showsListQueryOptions = () => {
+    return queryOptions({
+        queryKey: ['showsList'],
+        queryFn: getShowsList
+    });
+}
+
+export const recurrenceOptionsQueryOptions = () => {
+    return queryOptions({
+        queryKey: [...strategyKeys.all, 'recurrenceOptions'],
+        queryFn: getRecurrenceOptions
     });
 }
