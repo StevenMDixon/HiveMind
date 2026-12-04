@@ -10,5 +10,6 @@ public class EndPoints
         QueryOptions.Map(endpoints);
         GetLineupSelectionTypes.Map(endpoints);
         Ratings.Map(endpoints);
+        RecurrenceOptions.Map(endpoints);
     }
 }

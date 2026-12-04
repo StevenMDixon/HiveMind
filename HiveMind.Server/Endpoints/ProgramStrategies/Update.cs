@@ -26,11 +26,16 @@ public class Update
         }
     }
 
-    public record ProgramStrategyRequest(string? Name, int? AdvancedDays, bool? Active, DateOnly? LastScheduleDate, ICollection<ProgramStrategyItem> ProgramStrategyItems, ICollection<ProgramStrategyEvent> ProgramStrategyEvents);
+    public record ProgramStrategyRequest(string? Name, int? AdvancedDays, bool? Active, DateOnly? LastScheduleDate,
+     ICollection<ProgramStrategyItem> ProgramStrategyItems,
+     ICollection<ProgramStrategyEvent> ProgramStrategyEvents, 
+     ICollection<ProgramStrategyRotation> ProgramStrategyRotations);
 
     public record ProgramStrategyItem(int Id, int? ProgramStrategyId, int? LineUpId, LineupSelectionType SelectionType, String SelectionOption);
 
     public record ProgramStrategyEvent(int Id, int? ProgramStrategyId, string Name, int PromoDays, int QueryId, DateOnly EventDate);
+
+    public record ProgramStrategyRotation(int Id, string Name, int? ProgramStrategyId, int? ShowId, int? Season, DateOnly StartDate, RecurrenceType Recurrence, int Interval);
 
     public static Results<Ok, NotFound<string>, ValidationProblem> Handle(IProgramStrategyService programStrategyService, [FromRoute] int id, [FromBody] ProgramStrategyRequest request)
     {
@@ -44,6 +49,7 @@ public class Update
 
             strategy.Lineups = request.ProgramStrategyItems.Select(x => ConvertAndUpdateLineup(strategy.Id, x, strategy.Lineups)).ToList();
             strategy.Events = request.ProgramStrategyEvents.Select(x => ConvertAndUpdateEvent(strategy.Id, x, strategy.Events)).ToList();
+            strategy.Rotations = request.ProgramStrategyRotations.Select(x => ConvertAndUpdateRotation(strategy.Id, x, strategy.Rotations)).ToList();
 
             strategy.LastScheduleDate = request.LastScheduleDate ?? strategy.LastScheduleDate;
 
@@ -85,5 +91,24 @@ public class Update
         }
 
         return new ProgramEvent() { ProgramStrategyId = parentID, QueryId = updatedItem.QueryId, Name = updatedItem.Name, EventDate = updatedItem.EventDate, PromoDays = updatedItem.PromoDays };
+    }
+
+    private static ProgramRotation ConvertAndUpdateRotation(int parentID, ProgramStrategyRotation updatedItem, ICollection<ProgramRotation>? currentItems)
+    {
+        var matched = currentItems?.Where(x => x.Id == updatedItem.Id).FirstOrDefault() ?? null;
+
+        if (matched != null)
+        {
+            matched.Name = updatedItem.Name;
+            matched.Season = updatedItem.Season;
+            matched.StartDate = updatedItem.StartDate;
+            matched.Recurrence = updatedItem.Recurrence;
+            matched.Interval = updatedItem.Interval;
+            matched.ShowId = updatedItem.ShowId;
+
+            return matched;
+        }
+
+        return new ProgramRotation() { ProgramStrategyId = parentID, Name = updatedItem.Name, Season = updatedItem.Season, StartDate = updatedItem.StartDate, Recurrence = updatedItem.Recurrence, Interval = updatedItem.Interval, ShowId = updatedItem.ShowId };
     }
 }

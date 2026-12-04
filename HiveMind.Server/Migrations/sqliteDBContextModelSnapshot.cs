@@ -246,9 +246,8 @@ namespace HiveMind.Server.Migrations
                     b.Property<int?>("Season")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Show")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.Property<int?>("ShowId")
+                        .HasColumnType("INTEGER");
 
                     b.Property<DateOnly>("StartDate")
                         .HasColumnType("TEXT");
@@ -256,6 +255,8 @@ namespace HiveMind.Server.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("ProgramStrategyId");
+
+                    b.HasIndex("ShowId");
 
                     b.ToTable("ProgramRotations");
                 });
@@ -460,7 +461,7 @@ namespace HiveMind.Server.Migrations
                         {
                             Id = 2,
                             Name = "Export_Location",
-                            Value = "/"
+                            Value = "./"
                         },
                         new
                         {
@@ -997,6 +998,12 @@ namespace HiveMind.Server.Migrations
                     b.HasOne("HiveMind.Server.Entities.ProgramStrategy", "programStrategy")
                         .WithMany("Rotations")
                         .HasForeignKey("ProgramStrategyId");
+
+                    b.HasOne("HiveMind.Server.Entities.Show", "Show")
+                        .WithMany()
+                        .HasForeignKey("ShowId");
+
+                    b.Navigation("Show");
 
                     b.Navigation("programStrategy");
                 });

@@ -20,7 +20,7 @@ namespace HiveMind.Server.Services
 
         public ProgramStrategy? GetById(int Id)
         {
-            return Get().Include(x => x.Lineups).Include(x => x.Events).FirstOrDefault(x => x.Id == Id);
+            return Get().Include(x => x.Lineups).Include(x => x.Events).Include(x => x.Rotations).FirstOrDefault(x => x.Id == Id);
         }
     }
 }

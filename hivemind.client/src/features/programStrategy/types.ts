@@ -6,6 +6,7 @@ export interface ProgramStrategy {
     lastScheduleDate: string;
     programStrategyItems?: ProgramStrategyLineup[];
     programStrategyEvents?: ProgramStrategyEvent[];
+    programStrategyRotations?: ProgramStrategyRotation[];
 }
 
 export interface ProgramStrategyLineup {
@@ -22,7 +23,7 @@ export interface ProgramStrategyEvent {
     name: string,
     queryId: number,
     promoDays: number,
-    eventDate: Date
+    eventDate: string
 }
 
 export interface Lineup {
@@ -33,4 +34,15 @@ export interface Lineup {
 export interface Query {
     id: number;
     name: string;
+}
+
+export interface ProgramStrategyRotation {
+    id: number;
+    name: string;
+    programStrategyId: number;
+    showId: number;
+    season: number;
+    startDate: string;
+    recurrence: number;
+    interval: number;
 }
