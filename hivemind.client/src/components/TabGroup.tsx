@@ -44,7 +44,7 @@ interface ExpectedProps {
 export default function CustomTabGroup({ children } : CustomTabGroupProps) {
   const [value, setValue] = React.useState(0);
 
-  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+  const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
   };
 
