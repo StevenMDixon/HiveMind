@@ -23,6 +23,7 @@ const ProgramPlayoutsGrid = ({ lineups, update }: ProgramPlayoutsGridProps) => {
 
     const mappedLineups = availableLineups?.reduce((acc: EnumOptionsObj, cur) => { acc[cur.id] = cur.name; return acc; }, {});
 
+
     const formatLineup = (item: number) => {
         return mappedLineups ? mappedLineups[item] : item;
     }
@@ -46,11 +47,10 @@ const ProgramPlayoutsGrid = ({ lineups, update }: ProgramPlayoutsGridProps) => {
     }
 
     const lineupGridColumns = [
-        { name: 'lineUpId', display: 'Line Up', initialValue: 0, type: 'Select', format: formatLineup, options: availableLineups },
+        { name: 'lineUpId', display: 'Line Up', initialValue: 0, type: 'Select', format: formatLineup, options: mappedLineups },
         { name: 'selectionType', display: 'Type', initialValue: 0, type: 'Select', format: formatTypes, options: selectionTypes },
-        { name: 'selectionOption', display: 'Option', initialValue: 0, type: 'Text' }
+        { name: 'selectionOption', display: 'Option', initialValue: '', type: 'Text' }
     ] as EditingGridColumns<ProgramStrategyLineup>[]    
-
 
     return (
         <Box data-label="Playout Strategy">

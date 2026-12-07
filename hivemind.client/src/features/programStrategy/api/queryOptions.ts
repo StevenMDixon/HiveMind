@@ -53,7 +53,7 @@ export const showsListQueryOptions = () => {
 
 export const recurrenceOptionsQueryOptions = () => {
     return queryOptions({
-        queryKey: [...strategyKeys.all, 'recurrenceOptions'],
+        queryKey: ['recurrenceOptions'],
         queryFn: getRecurrenceOptions
     });
 }

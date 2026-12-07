@@ -58,10 +58,10 @@ const LibraryPage = () => {
     ] as CellData<Library>[];
 
     const actionColumns = [
+        { key: 'a4', name: "View", align: 'center', action: (e) => navigate("/media?library=" + e.id), icon: "View",  disabled: (e: Library) => !e.isProcessed},
         { key: 'a1', name: "Edit", align: 'center', action: (e) => navigate("/libraries/" + e.id), icon: "Edit"  },
         { key: 'a2', name: "Delete", align: 'center', action: (e) => handleDeleteLibrary(e.id), icon: "Delete" },
         { key: 'a3', name: "Refresh", align: 'center', action: (e) => handleRefreshLibrary(e.id), icon: "Refresh",  disabled: (e: Library) => !e.isProcessed},
-
     ] as CellData<Library>[];
 
     const handleRetry = () => {

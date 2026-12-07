@@ -5,6 +5,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import IconButton from "@mui/material/IconButton";
 import RefreshIcon from '@mui/icons-material/Refresh';
 import SearchIcon from '@mui/icons-material/Search';
+import PreviewIcon from '@mui/icons-material/Preview';
 import Pagination from '@mui/material/Pagination';
 import RoundedLoadingFiller from './RoundedLoadingFiller';
 import LocalOfferIcon from '@mui/icons-material/LocalOffer';
@@ -16,7 +17,7 @@ export interface CellData<T> {
     align?: "left" | "right" | "center";
     format?: (item: string) => string;
     action?: (item: T) => void;
-    icon?: "Edit" | "Delete" | "Tag";
+    icon?: "Edit" | "Delete" | "Tag" | "Refresh" | "View";
     disabled?: (i: T) => boolean
 }
 
@@ -44,6 +45,7 @@ const CustomIcon = (iconName: string) => {
         case 'Delete': return <DeleteIcon />
         case 'Refresh': return <RefreshIcon />
         case 'Tag': return <LocalOfferIcon />
+        case 'View': return <PreviewIcon />
     }
 }
 

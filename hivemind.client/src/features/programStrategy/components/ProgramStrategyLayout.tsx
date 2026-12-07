@@ -7,8 +7,6 @@ import { type ProgramStrategy, type ProgramStrategyLineup, type ProgramStrategyE
 import { useProgramStrategyUpdateHook } from '../hooks/programStrategyHooks';
 
 import { useState } from 'react'
-
-
 import { useNavigate } from "react-router-dom";
 
 import CustomTabGroup from '@/components/TabGroup';
