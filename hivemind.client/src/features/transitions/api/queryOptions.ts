@@ -11,7 +11,7 @@ export const transitionQueryOptions = (id: string) => {
 
 export const transitionsQueryOptions = () => {
     return queryOptions({
-        queryKey: [...transitionKeys.all],
+        queryKey: [...transitionKeys.all, 'QueryOptions'],
         queryFn: getTransitions
     });
 }
@@ -25,7 +25,7 @@ export const transitionQuerySearchOptions = (searchTerm: string, page: number, c
 
 export const slotTypeQueryOptions = () => {
     return queryOptions({
-        queryKey: [...transitionKeys.all],
+        queryKey: ['slotTypes'],
         queryFn: getSlotTypes
     });
 }

@@ -15,30 +15,35 @@ public class GetAll
 
     public record Tag(int Id, string Name, TagCategory Category);
     public record Show(int Id, string Name, string Rating);
-
     public record Library();
-
     public record MediaItem(int Id, string Title, double Duration, int LibraryId, string? MediaType, string FilePath, int Width, int Height, string Resolution, int EpisodeNumber, int SeasonNumber, Show? Show, IEnumerable<Tag> Tags);
     public record GetAllMediaItemsResponse(List<MediaItem> MediaItems, int CurrentPage, int PageSize, int DataCount);
 
     public record MediaParameters(
         string? Search,
         int? Page,
-        int? Count
+        int? Count,
+        int? Show,
+        int? Season,
+        int? Library
     );
 
-    public static Results<Ok<GetAllMediaItemsResponse>, NotFound> Handle(IMediaItemService mediaItemService, [AsParameters] MediaParameters filters)
+    public static Results<Ok<GetAllMediaItemsResponse>, NotFound> Handle(IMediaItemService mediaItemService, [AsParameters] MediaParameters mediaParameters)
     {
         var mediaItems = mediaItemService.GetAllMediaItems();
 
-        var pageSize = filters.Count ?? 100;
-        var currentPage = filters.Page ?? 1;
+        var pageSize = mediaParameters.Count ?? 100;
+        var currentPage = mediaParameters.Page ?? 1;
         var dataCount = mediaItems.Count();
 
-         if (filters.Search != null && filters.Search != string.Empty) mediaItems = mediaItems.Where(x => x.Title.ToLower().Contains(filters.Search.ToLower()));
+        if (mediaParameters.Search != null && mediaParameters.Search != string.Empty) mediaItems = mediaItems.Where(x => x.Title.ToLower().Contains(mediaParameters.Search.ToLower()));
 
-        var m = (pageSize * currentPage);
-        mediaItems = mediaItems.Skip((pageSize  * (currentPage - 1))).Take(pageSize);
+        if (mediaParameters.Show.HasValue) mediaItems = mediaItems.Where(x => x.Show != null && x.Show.Id == mediaParameters.Show.Value);
+        if (mediaParameters.Season.HasValue) mediaItems = mediaItems.Where(x => x.SeasonNumber == mediaParameters.Season.Value);
+        if (mediaParameters.Library.HasValue) mediaItems = mediaItems.Where(x => x.LibraryId == mediaParameters.Library.Value);
+
+        var m = pageSize * currentPage;
+        mediaItems = mediaItems.Skip(pageSize  * (currentPage - 1)).Take(pageSize);
 
         var mappedMediaItems = mediaItems.Select(x =>
         new MediaItem(
