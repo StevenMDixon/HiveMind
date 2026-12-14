@@ -18,7 +18,7 @@ public class FillerStrategy : ISlotStrategy
         {
             var customFilter = new List<(string, string, string)>()
             {
-                (QueryAllowedFields.Duration.ToString(), QueryAllowedOperators.LessThanEquals.ToString(), duration.ToString()),
+                (QueryAllowedFields.Duration.ToString(), QueryAllowedOperators.LessThanEquals.ToString(), remainingDuration.ToString()),
             };
 
             var mediaItems = MediaItemRetriever.GetMedia(context, source, 1, customFilter);

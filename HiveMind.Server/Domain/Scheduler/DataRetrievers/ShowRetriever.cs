@@ -1,4 +1,6 @@
 using HiveMind.Server.Domain.Enums;
+using HiveMind.Server.Entities;
+using static HiveMind.Server.Domain.Enums.QueryEnums;
 
 namespace HiveMind.Server.Domain.Scheduler.DataRetrievers;
 
@@ -13,14 +15,20 @@ public class ShowRetreiver: IDataRetriever
     public IEnumerable<GenerationResultItem> Retrieve(GenerationContext context)
     {
         var results = new List<GenerationResultItem>();
-        var queries = new List<(string, string, string)>();
+        var filters = new List<(string, string, string)>(){("Show", "Equals", ShowName)};
 
-        queries.Add(("Show", "Equals", ShowName));
+        if(Season.HasValue) filters.Add(("SeasonNumber", "Equals", Season.Value.ToString()));
+        if(Episode.HasValue) filters.Add(("EpisodeNumber", "Equals", Episode.Value.ToString()));
 
-        if(Season.HasValue) queries.Add(("SeasonNumber", "Equals", Season.Value.ToString()));
-        if(Episode.HasValue) queries.Add(("EpisodeNumber", "Equals", Episode.Value.ToString()));
+        var query = new Query
+        {
+            Id = 0,
+            Name = ShowName,
+            Type = QueryType.Show,
+            Filters = [.. filters.Select(x => new QueryFilters(){Field = Enum.Parse<QueryAllowedFields>(x.Item1), Operator = Enum.Parse<QueryAllowedOperators>(x.Item2), Value=x.Item3})]
+        };
 
-        var possibleMedia = context.ScheduleDataProvider.Queries.GetMediaItemsByQueries(queries);
+        var possibleMedia = context.ScheduleDataProvider.Queries.GetMediaItemsByQuery(query);
 
         var media =  possibleMedia.OrderBy(r => Guid.NewGuid()).FirstOrDefault();
 

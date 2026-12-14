@@ -23,7 +23,6 @@ public static class MediaItemRetriever
             query.Filters = filters;
         }
 
-
         var possibleItems = context.ScheduleDataProvider.Queries.GetMediaItemsByQuery(query);
 
         return possibleItems.OrderBy(r => Guid.NewGuid()).Take(count ?? 1).ToList();

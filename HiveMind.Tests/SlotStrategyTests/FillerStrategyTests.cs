@@ -14,7 +14,6 @@ public class FillerStrategyTests
         var genContext = new GenerationContext();
         
         var mockedQueryService = Substitute.For<IQueryService>();
-        mockedQueryService.GetMediaItemsByQueryId(Arg.Any<int>()).Returns(mediaItemsData());
         mockedQueryService.GetMediaItemsByQuery(Arg.Any<Query>()).Returns(mediaItemsData());
 
         var mockedMediaItemService = Substitute.For<IMediaItemService>();
