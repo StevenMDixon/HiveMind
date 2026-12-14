@@ -8,5 +8,9 @@ public class EndPoints
         var endpoints = app.MapGroup("/scheduler");
 
         GetLineupResults.Map(endpoints);
+        GetBatchResults.Map(endpoints);
+        GetBatches.Map(endpoints);
+        CreateBatch.Map(endpoints);
+        GetScheduleJson.Map(endpoints);
     }
 }

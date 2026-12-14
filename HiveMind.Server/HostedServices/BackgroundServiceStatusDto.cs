@@ -1,6 +1,6 @@
 namespace HiveMind.Server.HostedServices;
 
-public enum ImportState
+public enum State
 {
     Idle,
     Running,
@@ -9,7 +9,7 @@ public enum ImportState
     Failed
 }
 
-public record ImportStatusDto(
-    ImportState State,
+public record BackgroundServiceStatusDto(
+    State State,
     string? Message
 );

@@ -1,4 +1,4 @@
-import type PaginatedDataResponse from '../../../utilities/PaginatedData';
+import type PaginatedDataResponse from '@/utilities/PaginatedData';
 import type { Library, EnumOptionsObj } from '../types';
 
 export const getLibraries = async () => {

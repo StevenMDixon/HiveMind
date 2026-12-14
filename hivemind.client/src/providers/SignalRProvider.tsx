@@ -15,32 +15,34 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 
 import { importKeys } from "./importKeys.ts";
-import type { ImportStatus } from "./types.ts";
+import { schedulerKeys } from "./schedulerKeys.ts";
+import type { BackgroundServiceStatus } from "./types.ts";
 import { libraryKeys } from "@/features/libraries/api/queryKeys.ts";
+import { batchKeys } from "@/features/batches/api/queryKeys.ts";
 
-interface ImportHubContextValue {
+interface HubContextValue {
     connected: boolean;
 }
 
-const ImportHubContext = createContext<ImportHubContextValue | null>(null);
+const HubContext = createContext<HubContextValue | null>(null);
 
 interface Props {
     children: ReactNode;
 }
 
-export function ImportHubProvider({ children }: Props) {
+export function HubProvider({ children }: Props) {
     const queryClient = useQueryClient();
     const [connected, setConnected] = useState(false);
 
     useEffect(() => {
         const connection = new HubConnectionBuilder()
-            .withUrl("/hubs/import")
+            .withUrl("/hubs/services")
             .withAutomaticReconnect()
-            .configureLogging(LogLevel.Information)
+            .configureLogging(LogLevel.Debug)
             .build();
 
         // Register event handlers before starting the connection.
-        connection.on("ImportUpdated", (status: ImportStatus) => {
+        connection.on("ImportUpdated", (status: BackgroundServiceStatus) => {
             console.log(status)
             
             queryClient.setQueryData(
@@ -48,10 +50,27 @@ export function ImportHubProvider({ children }: Props) {
                 status
             );
 
+            console.log(status.state)
+            if (status.state.toString() === "Completed") {
+              queryClient.invalidateQueries({
+                  queryKey: [...libraryKeys.lists()],
+              });
+            }
+        });
+
+        // Register event handlers before starting the connection.
+        connection.on("SchedulerUpdated", (status: BackgroundServiceStatus) => {
+            console.log(status)
+            
+            queryClient.setQueryData(
+                schedulerKeys.status,
+                status
+            );
+
 
             if (status.state.toString() === "Completed") {
               queryClient.invalidateQueries({
-                  queryKey: libraryKeys.lists(),
+                  queryKey: [...batchKeys.lists()],
               });
             }
         });
@@ -101,24 +120,25 @@ export function ImportHubProvider({ children }: Props) {
         return () => {
             disposed = true;
             connection.off("ImportUpdated");
+            connection.off("SchedulerUpdated");
 
             void connection.stop();
         };
     }, [queryClient]);
 
     return (
-        <ImportHubContext.Provider value={{ connected }}>
+        <HubContext.Provider value={{ connected }}>
             {children}
-        </ImportHubContext.Provider>
+        </HubContext.Provider>
     );
 }
 
-export function useImportHub() {
-    const context = useContext(ImportHubContext);
+export function useHub() {
+    const context = useContext(HubContext);
 
     if (!context) {
         throw new Error(
-            "useImportHub must be used within ImportHubProvider"
+            "useHub must be used within HubProvider"
         );
     }
 

@@ -34,6 +34,8 @@ builder.Services.AddScoped<IProgramRotationService, ProgramRotationService>();
 builder.Services.AddScoped<IProgramStrategyLineupService, ProgramStrategyLineupService>();
 builder.Services.AddScoped<IProgramEventService, ProgramEventService>();
 builder.Services.AddScoped<ILineupService, LineupService>();
+builder.Services.AddScoped<IBatchResultService, BatchResultService>();
+builder.Services.AddScoped<IBatchService, BatchService>();
 
 builder.Services.AddScoped<ScheduleDataProvider>();
 
@@ -43,6 +45,8 @@ builder.Services.AddHostedService<SchedulingBackgroundService>();
 builder.Services.AddHostedService<MediaImporterBackgroundService>();
 
 builder.Services.AddSingleton<ImportStatusService>();
+builder.Services.AddSingleton<SchedulerStatusService>();
+
 builder.Services.AddSignalR().AddJsonProtocol(options =>
     {
         options.PayloadSerializerOptions.Converters.Add(
@@ -66,7 +70,7 @@ using (var scope = app.Services.CreateScope())
 app.UseDefaultFiles();
 app.MapStaticAssets();
 
-app.MapHub<ImportHub>("/hubs/import");
+app.MapHub<BackgroundServiceHub>("/hubs/services");
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

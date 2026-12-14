@@ -53,7 +53,7 @@ const CustomDialog = <T,>({ buttonText, title, fields, initialValue, save }:Cust
 
     return (
         <>
-            <Button onClick={handleModalOpen}>
+            <Button onClick={handleModalOpen} color="secondary">
                 {buttonText}
             </Button>
             <Dialog onClose={handleModalClose} open={createModalState}>
@@ -64,7 +64,7 @@ const CustomDialog = <T,>({ buttonText, title, fields, initialValue, save }:Cust
                     </Stack>
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={handleAction}>Create</Button>
+                    <Button onClick={handleAction} color="secondary">Create</Button>
                 </DialogActions>
             </Dialog>
         </>

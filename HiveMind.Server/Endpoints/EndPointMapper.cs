@@ -24,5 +24,6 @@ public static class EndPointMapper
         TaggingQueue.EndPoints.Map(api);
 
         ImportStatus.Map(api);
+        SchedulerStatus.Map(api);
     }
 }

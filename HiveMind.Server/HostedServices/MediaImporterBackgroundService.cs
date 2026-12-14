@@ -20,8 +20,8 @@ public partial class MediaImporterBackgroundService(
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         await importStatusService.UpdateStatusAsync(
-            new ImportStatusDto(
-                ImportState.Running,
+            new BackgroundServiceStatusDto(
+                State.Running,
                 "Looking for Items"
             )
         );
@@ -77,8 +77,8 @@ public partial class MediaImporterBackgroundService(
                         }
 
                         await importStatusService.UpdateStatusAsync(
-                            new ImportStatusDto(
-                                ImportState.Processing,
+                            new BackgroundServiceStatusDto(
+                                State.Processing,
                                 $"Library Id: {targetLibary.Id}, found {files.Count} files..."
                             )
                         );
@@ -94,8 +94,8 @@ public partial class MediaImporterBackgroundService(
                         var importerResults = importer.Generate([.. files.Where(x => !currentMediaItems.Any(y => y.FilePath == x))], mountedPath, targetLibary.Path, targetLibary.DefaultTags, showService, tagService, queryService);
 
                         await importStatusService.UpdateStatusAsync(
-                            new ImportStatusDto(
-                                ImportState.Processing,
+                            new BackgroundServiceStatusDto(
+                                State.Processing,
                                 $"Library Id: {targetLibary.Id} Using FFMpeg to get Media Info"
                             )
                         );
@@ -124,8 +124,8 @@ public partial class MediaImporterBackgroundService(
                             mediaItems.Add(importerResult);
                             
                             await importStatusService.UpdateStatusAsync(
-                                new ImportStatusDto(
-                                    ImportState.Processing,
+                                new BackgroundServiceStatusDto(
+                                    State.Processing,
                                     $"Library Id: {targetLibary.Id}, FFMpeg finished processing {++filesProcessed} of {files.Count} files..."
                                 )
                             );
@@ -143,8 +143,8 @@ public partial class MediaImporterBackgroundService(
                     _logger.LogInformation("Finished processing Library: {LibraryName}", targetLibary.Name);
 
                     await importStatusService.UpdateStatusAsync(
-                        new ImportStatusDto(
-                            ImportState.Completed,
+                        new BackgroundServiceStatusDto(
+                            State.Completed,
                             $"Library Id: {targetLibary.Id} Finished Processing Import"
                         )
                     );

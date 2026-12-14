@@ -55,11 +55,8 @@ const LineupView = () => {
     }
     
     const HandlePageIndexChange = (_: React.ChangeEvent<unknown>, value: number) => {
-        console.log(value);
         setSearchParams({ page: value.toString() });
     }
-
-    
 
     const paging = {
         currentPage: pageIndex,
@@ -67,8 +64,6 @@ const LineupView = () => {
         pageSize: pageSize,
         changePage: HandlePageIndexChange
      } as PagingData;
-
-     console.log(paging)
 
     const fields = [
         { name: 'name', display: "Name", type: "Text", initialValue: lineupDefault.name },

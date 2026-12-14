@@ -7,6 +7,7 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import HiveIcon from '@mui/icons-material/Hive';
+import SourceIcon from '@mui/icons-material/Source';
 import { Link, useLocation } from 'react-router-dom';
 import Typography from '@mui/material/Typography'
 import DisplaySettingsIcon from '@mui/icons-material/DisplaySettings';
@@ -81,8 +82,9 @@ const Sidebar: React.FC = () => {
     const location = useLocation();
 
     const folders = [
+        { name: 'Sources', icon: SourceIcon, open: false},
         { name: 'Manage', icon: DisplaySettingsIcon, open: false},
-        { name: 'Schedule', icon: CalendarMonthIcon, open: false},
+        { name: 'Scheduling', icon: CalendarMonthIcon, open: false},
         { name: 'Orchestrate', icon: PrecisionManufacturingIcon, open: false},
         { name: 'Settings', icon: SettingsIcon, open: false}
     ]
@@ -99,17 +101,19 @@ const Sidebar: React.FC = () => {
 
     const navElements = [
         { key: "Stations", route: "/stations", folder: 'Orchestrate'},
-        { key: "Libraries", route: "/libraries",  folder: 'Manage' },
+        { key: "Libraries", route: "/libraries",  folder: 'Sources' },
         { key: "Media", route: "/media", folder: 'Manage' },
         { key: "Queries", route: "/queries", folder: 'Manage' },
         { key: "Shows", route: "/shows",  folder: 'Manage' },
         { key: "Tags", route: "/tags",  folder: 'Manage' },
         { key: "Media Queue", route: "/queue",  folder: 'Manage' },
-        { key: "Lineups", route: "/lineups", folder: 'Schedule' },
-        { key: "Progam Strategy", route: "/programstrategy",  folder: 'Schedule' },
+        { key: "Lineups", route: "/lineups", folder: 'Scheduling' },
+        { key: "Strategies", route: "/programstrategy",  folder: 'Scheduling' },
         { key: "Drones", route: "/drones", folder: 'Orchestrate' },
         { key: "System Setting", route: "/system-settings", folder: 'Settings' },
-        { key: "Transitions", route: "/transitions", folder: 'Schedule' },
+        { key: "Transitions", route: "/transitions", folder: 'Scheduling' },
+        { key: "Batches", route: "/batches", folder: 'Scheduling' },
+
     ];
 
     const hasCurrentRoute = (elements : NavItems[]) : boolean => {
