@@ -4,7 +4,7 @@ import DashboardLayout from './Dashboard/layout';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ImportHubProvider } from './providers/SignalRProvider';
+import { HubProvider } from './providers/SignalRProvider';
 
 import Intro from './Pages/Intro';
 
@@ -29,6 +29,7 @@ import TransitionEdit from './features/transitions/pages/TransitionEdit';
 import TagPage from './features/tags/pages/Tags';
 import QueuePage from './features/queue/pages/queue';
 import MediaTagging from './features/queue/pages/media';
+import BatchesPage from './features/batches/pages/Batches';
 
 const darkTheme = createTheme({
     palette: {
@@ -40,13 +41,11 @@ const darkTheme = createTheme({
     },
 });
 
-
 const App = () => {
-
     const queryClient = new QueryClient();
     return (
         <QueryClientProvider client={queryClient}>
-            <ImportHubProvider>
+            <HubProvider>
                 <ThemeProvider theme={darkTheme}>
                     <CssBaseline />
                     <HashRouter>
@@ -57,16 +56,15 @@ const App = () => {
                                     <Route path="stations/:id/" element={<StationEdit />} />
                                     <Route path="lineups" element={<LineupView />} />
                                     <Route path="lineups/:id" element={<LineupEdit />} />
-                                    {/* <Route path="lineups/:id/items/:itemId" element={<LineupItemEdit />} /> */}
                                     <Route path="queries" element={<QueryPage />} />
                                     <Route path="queries/:id" element={<QueryDetail />} />
                                     <Route path="libraries" element={<LibaryPage />} />
                                     <Route path="libraries/:id" element={<LibraryEdit />} />
                                     <Route path="media" element={<MediaPage />} />
-                                    {/*<Route path="media/manage/:id" element={<p>Hello!</p>} />*/}
                                     <Route path="shows" element={<ShowsPage />} />
                                     <Route path="shows/:id" element={<ShowsEdit />} />
                                     <Route path="system-settings" element={<SettingsPage />} />
+                                    <Route path="batches" element={<BatchesPage />} />
                                     <Route path="programstrategy/" element={<ProgramStrategyPage />} />
                                     <Route path="programstrategy/:id" element={<ProgramStrategyDetail />} />
                                     <Route path="drones" element={<DronePage />} />
@@ -80,7 +78,7 @@ const App = () => {
                         </Routes>
                     </HashRouter>
                 </ThemeProvider>
-            </ImportHubProvider>
+            </HubProvider>
         </QueryClientProvider>
     )
 }

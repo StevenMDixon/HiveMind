@@ -17,4 +17,19 @@ public class ScheduleService(SqliteDBContext context) : BaseService<SchedulingRe
     {
         return Get().Where(sr => sr.Date <= date).ToList();
     }
+
+    public string GetScheduleJson(int schedulingResultId)
+    {
+        var schedulingResult = Get().FirstOrDefault(sr => sr.Id == schedulingResultId);
+        
+        if(schedulingResult != null)
+        {
+            string filePath = schedulingResult.Path;
+            string fileContents = System.IO.File.ReadAllText(filePath);
+
+            return fileContents;
+        }
+
+        return "";
+    }
 }

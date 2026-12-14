@@ -1,4 +1,4 @@
-import type PaginatedDataResponse from '../../../utilities/PaginatedData';
+import type PaginatedDataResponse from '@/utilities/PaginatedData';
 import type { Media } from '../types';
 
 export const getMedia = async (): Promise<Media[]> => {

@@ -88,7 +88,7 @@ const LibraryPage = () => {
             <Header Title="Libraries">
                 {libraryTypes && <LibraryCreateDialog createLibrary={handleCreateLibrary} libraryTypes={libraryTypes} />}
             </Header>
-            <Box sx={{width: '100%', border: 1, borderColor: 'secondary.main', color: 'secondary.main', padding: '5px;', textAlign: 'center'}}>
+            <Box sx={{width: '80%', border: 1, borderColor: 'secondary.main', color: 'secondary.main', padding: '5px;', textAlign: 'center', borderRadius: '5px', margin: '10px auto'}}>
                 <Typography>Importer Status: {data?.message ?? "No import activity"}</Typography>
             </Box>
             <CustomTable data={libraries?.data} columns={columns} actionColumns={actionColumns} handleRetry={handleRetry} isLoading={isLoading} searchFN={Search} paging={paging}></CustomTable>

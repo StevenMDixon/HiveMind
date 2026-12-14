@@ -11,7 +11,7 @@ export const libraryQueryOptions = (id: string) => {
 
 export const librariesQueryOptions = () => {
     return queryOptions({
-        queryKey: libraryKeys.all,
+        queryKey: [...libraryKeys.lists()],
         queryFn: getLibraries
     });
 }
@@ -25,7 +25,7 @@ export const libraryTypesQueryOptions = () => {
 
 export const libraryQuerySearchOptions = (searchTerm: string, page: number, count: number) => {
     return queryOptions({
-        queryKey: [...libraryKeys.all, searchTerm, page, count],
+        queryKey: [...libraryKeys.list(), searchTerm, page, count],
         queryFn: () => search(searchTerm, page, count)
     });
 }

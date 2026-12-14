@@ -51,11 +51,11 @@ export default function CustomTabGroup({ children } : CustomTabGroupProps) {
   return (
     <Box sx={{ width: '100%' }}>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
+        <Tabs value={value} onChange={handleChange} textColor="secondary" indicatorColor="secondary">
           {React.Children.map(children, (_child, index) => {
             if(React.isValidElement<ExpectedProps>(_child)) {
               return (
-                <Tab label={_child?.props?.['data-label'] ?? `Item ${index + 1}`} {...a11yProps(index)} />
+                    <Tab label={_child?.props?.['data-label'] ?? `Item ${index + 1}`} {...a11yProps(index)} />
               );
             }
             return null;

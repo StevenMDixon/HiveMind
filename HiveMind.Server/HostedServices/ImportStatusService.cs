@@ -4,16 +4,16 @@ using Microsoft.AspNetCore.SignalR;
 namespace HiveMind.Server.HostedServices;
 
 public class ImportStatusService(
-    IHubContext<ImportHub, IImportClient> hubContext)
+    IHubContext<BackgroundServiceHub, IBackgroundServiceClient> hubContext)
 {
-    public ImportStatusDto _current = new(
-        ImportState.Idle,
+    public BackgroundServiceStatusDto _current = new(
+        State.Idle,
         ""
     );
 
-    public ImportStatusDto GetStatus() => _current;
+    public BackgroundServiceStatusDto GetStatus() => _current;
 
-    public async Task UpdateStatusAsync(ImportStatusDto status)
+    public async Task UpdateStatusAsync(BackgroundServiceStatusDto status)
     {
         _current = status;
 

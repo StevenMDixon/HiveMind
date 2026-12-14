@@ -53,7 +53,8 @@ export default defineConfig({
             },
             '^/hubs': {
                 target,
-                secure: false
+                secure: false,
+                ws: true
             }
         },
         port: parseInt(env.DEV_SERVER_PORT || '46666'),

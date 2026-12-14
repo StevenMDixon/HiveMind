@@ -1,6 +1,6 @@
 import type { Show } from "@/features/shows/types";
-import type { EnumOptionsObj } from "../../../components/FormFields";
-import type PaginatedDataResponse from "../../../utilities/PaginatedData";
+import type { EnumOptionsObj } from "@/components/FormFields";
+import type PaginatedDataResponse from "@/utilities/PaginatedData";
 import type { ProgramStrategy, Lineup, Query } from "../types";
 import { toEnumOptions } from "@/utilities/FormOptionsMapper";
 
@@ -49,10 +49,6 @@ export const deleteProgramStrategy = async (strategyId: number) => {
 };
 
 export const updateProgramStrategy = async (strategy: ProgramStrategy) => {
-
-
-    
-
     const result = await fetch('/api/strategies/' + strategy.id, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },

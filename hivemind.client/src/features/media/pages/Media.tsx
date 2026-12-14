@@ -31,7 +31,6 @@ const MediaPage = () => {
     }
     
     const HandlePageIndexChange = (_: React.ChangeEvent<unknown>, value: number) => {
-        console.log(value);
         setSearchParams({ page: value.toString() });
     }
 

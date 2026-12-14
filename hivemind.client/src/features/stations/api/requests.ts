@@ -1,4 +1,4 @@
-import type PaginatedDataResponse from '../../../utilities/PaginatedData';
+import type PaginatedDataResponse from '@/utilities/PaginatedData';
 import type { Station } from '../types'; 
 
 export const getStation = async (id: string): Promise<Station> => {
