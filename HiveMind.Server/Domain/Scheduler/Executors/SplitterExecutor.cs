@@ -13,6 +13,10 @@ public class SplitterExecutor: IExecutor
     public IEnumerable<GenerationResultItem> Execute(GenerationContext genContext, NodeContext context, List<GenerationResultItem> data)
     {
         var results = new List<GenerationResultItem>();
+
+        // if we get any data, we don't need to split it further, we naturally have content split already
+        if (data.Count > 0)
+            return data;
         
         results.AddRange(data.SelectMany(x => Split(x)));
         

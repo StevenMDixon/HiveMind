@@ -13,8 +13,6 @@ public class BreakExecutor: IExecutor
         
         var nodeResults = data;
 
-        context.UsedDuration += nodeResults.Sum(x => x.EndTime - x.StartTime);
-
         var breakBudget = ((context.Duration ?? 0) - context.UsedDuration) / (nodeResults.Count() > 0 ? nodeResults.Count() : 1);
 
         for (var i = 0; i < nodeResults.Count(); i++)
