@@ -29,7 +29,6 @@ const ResultGrid = () => {
                 queryFn: () => getResultsJson(id),
                 staleTime: 0,
             });
-            console.log(data)
             return data;
         } catch (error) {
             console.error('Fetch failed:', error);

@@ -42,10 +42,19 @@ export const searchResults= async (page: number, count: number): Promise<Paginat
 };
 
 export const createBatch = async (batchInputs: Batches) => {
+    let { startDate, endDate, programStrategyId } = batchInputs;
+
+    if (!(startDate instanceof Date)) {
+        startDate = new Date(startDate);
+    }
+    if (!(endDate instanceof Date)) {
+        endDate = new Date(endDate);
+    }
+
     const response = await fetch('/api/scheduler/batches', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({programStrategyId: batchInputs.programStrategyId, startDate: batchInputs.startDate.toISOString().split('T')[0], endDate: batchInputs.endDate.toISOString().split('T')[0]})
+        body: JSON.stringify({programStrategyId, startDate: startDate.toISOString().split('T')[0], endDate: endDate.toISOString().split('T')[0]})
     });
 
     if (!response.ok) {
