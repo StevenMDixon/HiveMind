@@ -16,6 +16,7 @@ public class BlockSegmentNode: INode
     public int Duration { get; set; }
     public bool UseParentName { get; set; }
     public SplitterExecutor? SplitConfig {get; set;}
+    public bool? FillDuration { get; set; }
 
     public IEnumerable<GenerationResultItem> Generate(GenerationContext context,  NodeContext? nodeContext)
     {
@@ -52,7 +53,22 @@ public class BlockSegmentNode: INode
         
         if (sContext.Intro != null) result.Add(new GenerationResultItem() { MediaItem = sContext.Intro, StartTime = 0, EndTime = sContext.Intro.Duration, Type = TransitionSlot.ShowIntro });
 
-        var selectedItems = Retriever.Retrieve(context);
+        var selectedItems = Enumerable.Empty<GenerationResultItem>();
+
+        while(true)
+        {
+          var retrievedItems = Retriever.Retrieve(context);
+          var retrievedDuration = retrievedItems.Sum(x => x.EndTime - x.StartTime);  
+
+          if(sContext.UsedDuration + retrievedDuration > sContext.Duration || retrievedItems.Count() == 0)
+              break;
+
+          selectedItems = selectedItems.Concat(retrievedItems).ToList();
+          sContext.UsedDuration += retrievedDuration;
+
+          // if we arent filling the duration, break the loop
+          if(FillDuration.HasValue && !FillDuration.Value || !FillDuration.HasValue) break;
+        }
 
         if(SplitConfig != null) selectedItems = SplitConfig.Execute(context, sContext, selectedItems.ToList());
 
