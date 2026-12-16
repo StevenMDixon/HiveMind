@@ -11,16 +11,17 @@ import { mediaQuerySearchOptions } from '../api/queryOptions';
 import { useSearchParams } from 'react-router';
 
 const MediaPage = () => {
-    const [searchParams, setSearchParams] = useSearchParams({ page: '1' });
+    const [searchParams, setSearchParams] = useSearchParams({ page: '1', library: '' });
 
     const [search, setSearch] = useState('');
     const [pageSize] = useState(18);
         
     const navigate = useNavigate();
 
+    const libraryId = Number(searchParams.get('library')) || undefined;
     const pageNumber = Number(searchParams.get('page')) || 1;
 
-    const { data: media, refetch: refetchMedia, isLoading } = useQuery(mediaQuerySearchOptions(search, pageNumber, pageSize));
+    const { data: media, refetch: refetchMedia, isLoading } = useQuery(mediaQuerySearchOptions(search, pageNumber, pageSize, libraryId));
 
     const handleRetry = () => {
         refetchMedia();
@@ -31,7 +32,7 @@ const MediaPage = () => {
     }
     
     const HandlePageIndexChange = (_: React.ChangeEvent<unknown>, value: number) => {
-        setSearchParams({ page: value.toString() });
+        setSearchParams({ page: value.toString(), library: searchParams.get('library') ?? '' });
     }
 
     const paging = {

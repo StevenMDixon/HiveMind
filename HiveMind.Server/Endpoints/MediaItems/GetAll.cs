@@ -34,7 +34,6 @@ public class GetAll
 
         var pageSize = mediaParameters.Count ?? 100;
         var currentPage = mediaParameters.Page ?? 1;
-        var dataCount = mediaItems.Count();
 
         if (mediaParameters.Search != null && mediaParameters.Search != string.Empty) mediaItems = mediaItems.Where(x => x.Title.ToLower().Contains(mediaParameters.Search.ToLower()));
 
@@ -42,7 +41,7 @@ public class GetAll
         if (mediaParameters.Season.HasValue) mediaItems = mediaItems.Where(x => x.SeasonNumber == mediaParameters.Season.Value);
         if (mediaParameters.Library.HasValue) mediaItems = mediaItems.Where(x => x.LibraryId == mediaParameters.Library.Value);
 
-        var m = pageSize * currentPage;
+        var dataCount = mediaItems.Count();
         mediaItems = mediaItems.Skip(pageSize  * (currentPage - 1)).Take(pageSize);
 
         var mappedMediaItems = mediaItems.Select(x =>
