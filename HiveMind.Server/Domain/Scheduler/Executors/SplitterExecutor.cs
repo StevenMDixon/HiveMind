@@ -15,7 +15,7 @@ public class SplitterExecutor: IExecutor
         var results = new List<GenerationResultItem>();
 
         // if we get any data, we don't need to split it further, we naturally have content split already
-        if (data.Count > 0)
+        if (data.Count > 1)
             return data;
         
         results.AddRange(data.SelectMany(x => Split(x)));
