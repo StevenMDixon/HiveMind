@@ -51,10 +51,13 @@ export const createBatch = async (batchInputs: Batches) => {
         endDate = new Date(endDate);
     }
 
+    const localStartDate = startDate.toLocaleString('sv-SE').replace(' ', 'T').split('T')[0];
+    const localEndDate = endDate.toLocaleString('sv-SE').replace(' ', 'T').split('T')[0];
+
     const response = await fetch('/api/scheduler/batches', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({programStrategyId, startDate: startDate.toISOString().split('T')[0], endDate: endDate.toISOString().split('T')[0]})
+        body: JSON.stringify({programStrategyId, startDate: localStartDate, endDate: localEndDate})
     });
 
     if (!response.ok) {
