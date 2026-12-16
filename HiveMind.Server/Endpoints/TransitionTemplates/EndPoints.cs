@@ -10,5 +10,6 @@ public class EndPoints
         Update.Map(endpoints);
         GetSlotTypes.Map(endpoints);
         Create.Map(endpoints);
+        Delete.Map(endpoints);
     }
 }
