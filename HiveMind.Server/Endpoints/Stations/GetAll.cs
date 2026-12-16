@@ -26,11 +26,10 @@ public static class GetAll
 
         var pageSize = filters.Count ?? 100;
         var currentPage = filters.Page ?? 1;
-        var dataCount = stations.Count();
-
+        
         if (filters.Search != null && filters.Search != string.Empty) stations = stations.Where(x => x.Name.ToLower().Contains(filters.Search.ToLower()));
 
-        var m = (pageSize * currentPage);
+        var dataCount = stations.Count();
         stations = stations.Skip((pageSize * (currentPage - 1))).Take(pageSize);
 
         return TypedResults.Ok(new GetAllStationsResponse(stations.Select(x => new Station(x.Id, x.Name, x.Number, x.Logo, x.StrategyId)).ToList(), currentPage, pageSize, dataCount));

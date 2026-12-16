@@ -17,10 +17,14 @@ export const getMedia = async (): Promise<Media[]> => {
 };
 
 
-export const search = async (searchTerm: string, page: number, count: number): Promise<PaginatedDataResponse<Media>> => {
+export const search = async (searchTerm: string, page: number, count: number, library?: number): Promise<PaginatedDataResponse<Media>> => {
     let url = "/api/mediaitems";
 
     url += `?search=${searchTerm}&count=${count}&page=${page}`;
+    
+    if (library !== undefined) {
+        url += `&library=${library}`;
+    }
 
     const response = await fetch(url);
 

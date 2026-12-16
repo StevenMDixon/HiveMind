@@ -9,10 +9,10 @@ export const mediaQueryOptions = () => {
 }
 
 
-export const mediaQuerySearchOptions = (searchTerm: string, page: number, count: number) => {
+export const mediaQuerySearchOptions = (searchTerm: string, page: number, count: number, library?: number) => {
     return queryOptions({
-        queryKey: ['media', searchTerm, page, count],
-        queryFn: () => search(searchTerm, page, count)
+        queryKey: ['media', searchTerm, page, count, library],
+        queryFn: () => search(searchTerm, page, count, library)
     });
 }
 

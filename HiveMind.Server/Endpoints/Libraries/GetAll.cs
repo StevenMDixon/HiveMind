@@ -26,11 +26,10 @@ public class GetAll
 
         var pageSize = filters.Count ?? 100;
         var currentPage = filters.Page ?? 1;
-        var dataCount = libraries.Count();
-
+        
         if (filters.Search != null && filters.Search != string.Empty) libraries = libraries.Where(x => x.Name.ToLower().Contains(filters.Search.ToLower()));
 
-        var m = (pageSize * currentPage);
+        var dataCount = libraries.Count();
         libraries = libraries.Skip((pageSize * (currentPage - 1))).Take(pageSize);
 
         return TypedResults.Ok(new GetAllLibrariesResponse(libraries.Select(x => new Library(x.Id, x.Name, x.Path, x.PathsToIgnore, x.Type.ToString(), x.IsProcessed)).ToList(), currentPage, pageSize, dataCount));

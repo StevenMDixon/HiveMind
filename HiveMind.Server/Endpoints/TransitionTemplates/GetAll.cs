@@ -27,9 +27,10 @@ public class GetAll
 
         var pageSize = filters.Count ?? 100;
         var currentPage = filters.Page ?? 1;
-        var dataCount = transitions.Count();
-
+        
         if (filters.Search != null && filters.Search != string.Empty) transitions = transitions.Where(x => x.Name.ToLower().Contains(filters.Search.ToLower()));
+
+        var dataCount = transitions.Count();
 
         return TypedResults.Ok(new Response(transitions.Select(x => new Transitions(x.Id, x.Name)).ToList(), currentPage, pageSize, dataCount));
     }
