@@ -13,6 +13,8 @@ public class Scheduler(IServiceProvider serviceProvider, ScheduleDataProvider sc
 {
     private readonly IServiceProvider _serviceProvider = serviceProvider;
 
+    private Dictionary<string, string> _settings = new();
+
     private readonly JsonSerializerOptions options = new()
     {
         PropertyNameCaseInsensitive = true
@@ -20,7 +22,10 @@ public class Scheduler(IServiceProvider serviceProvider, ScheduleDataProvider sc
 
     public async Task<GenerationResult> GenerateTestSchedule(string jsonData)
     {
-        var scheduleContext = new ScheduleContext() { Date = DateOnly.FromDateTime(DateTime.Today), ProgramId = 0 };
+        var settingService = _serviceProvider.GetRequiredService<ISettingService>();
+        _settings = settingService.Get().ToDictionary(x => x.Name, x => x.Value);
+
+        var scheduleContext = new ScheduleContext() { Date = DateOnly.FromDateTime(DateTime.Today), ProgramId = 0, StartTime = TimeOnly.MinValue };
 
         options.Converters.Add(new JsonStringEnumConverter());
 
@@ -34,6 +39,9 @@ public class Scheduler(IServiceProvider serviceProvider, ScheduleDataProvider sc
     public async Task GenerateSchedule(int lineUpId, int programStrategyID, DateOnly scheduledDate)
     {
         if (lineUpId == 0) return;
+
+        var settingService = _serviceProvider.GetRequiredService<ISettingService>();
+        _settings = settingService.Get().ToDictionary(x => x.Name, x => x.Value);
         
         var lineupService = _serviceProvider.GetRequiredService<ILineupService>();
          
@@ -48,7 +56,7 @@ public class Scheduler(IServiceProvider serviceProvider, ScheduleDataProvider sc
             scheduleNodes.AddRange(JsonSerializer.Deserialize<List<INode>>(lineup.JsonData, options) ?? [.. new List<INode>()]);
         }
 
-        var scheduleContext = new ScheduleContext() { Date = scheduledDate, ProgramId = programStrategyID };
+        var scheduleContext = new ScheduleContext() { Date = scheduledDate, ProgramId = programStrategyID, StartTime = lineup!.StartTime };
 
         if (scheduleNodes.Count != 0)
         {
@@ -56,7 +64,7 @@ public class Scheduler(IServiceProvider serviceProvider, ScheduleDataProvider sc
 
             if (result != null)
             {
-               var sheduleResultLocation = WriteOutSchedule(scheduledDate.ToString("MMddyyyy", CultureInfo.InvariantCulture), result.OutputLoc, programStrategyID.ToString(), JsonSerializer.Serialize(result));
+               var sheduleResultLocation = WriteOutSchedule(scheduledDate.ToString("MMddyyyy", CultureInfo.InvariantCulture), programStrategyID.ToString(), JsonSerializer.Serialize(result));
                 var scheduleResult = new SchedulingResult()
                 {
                     Date = scheduledDate,
@@ -71,17 +79,15 @@ public class Scheduler(IServiceProvider serviceProvider, ScheduleDataProvider sc
         }
     }
 
-    public record GenerationResult(string OutputLoc, List<ScheduleItemResult> Items, TimeOnly StartTime);
+    public record GenerationResult(List<ScheduleItemResult> Items, TimeOnly StartTime);
 
     public GenerationResult ExecuteSchedule(List<INode> scheduleNodes, ScheduleContext scheduleData)
     {
-        var settingService = _serviceProvider.GetRequiredService<ISettingService>();
-
         var generationContext = new GenerationContext
         {
             SchedulingDate = scheduleData.Date,
             ScheduleDataProvider = schedulerDataProvider,
-            Settings = settingService.Get().ToDictionary(x => x.Name, x => x.Value),
+            Settings = _settings,
             PromoQueries = GetUpComingEventPromos(scheduleData.ProgramId)
         };
 
@@ -94,9 +100,10 @@ public class Scheduler(IServiceProvider serviceProvider, ScheduleDataProvider sc
             results.InsertRange(0, node.Generate(generationContext, null));
         }
 
-        var outPutLocation = generationContext.Settings["Export_Location"];
-
-        var generationResult = new GenerationResult(outPutLocation, [.. results.Select(x => new ScheduleItemResult("", x.MediaItem.FilePath, x.MediaItem.Title, x.Duration(), x.StartTime, x.EndTime, x.MediaItem.HasBlackBars, x.MediaItem.Resolution, x.MediaItem?.Show?.Rating.ToString() ?? ""))], TimeOnly.MinValue);
+        var generationResult = new GenerationResult(
+            [.. results.Select(x => new ScheduleItemResult("", x.MediaItem.FilePath, x.MediaItem.Title, x.Duration(), x.StartTime, x.EndTime, x.MediaItem.HasBlackBars, x.MediaItem.Resolution, x.MediaItem?.Show?.Rating.ToString() ?? ""))],
+            scheduleData.StartTime
+        );
 
         return generationResult;
     }
@@ -111,9 +118,11 @@ public class Scheduler(IServiceProvider serviceProvider, ScheduleDataProvider sc
         return [.. upcomingEvents.Select(e => new QueryIdDataSource() {Id = e.QueryId})];
     }
 
-    public string WriteOutSchedule(string fileName, string path, string programFolder, string json)
+    public string WriteOutSchedule(string fileName, string programFolder, string json)
     {   
-        var defaultPath = path == "/" ? "./" : Path.GetFullPath(path);
+       var outPutLocation = _settings["Export_Location"]; 
+
+        var defaultPath = outPutLocation == "/" ? "./" : Path.GetFullPath(outPutLocation);
 
         string fullPath = Path.Combine(defaultPath, programFolder, fileName + ".json") ?? "./";
         string directory = Path.GetDirectoryName(fullPath) ?? "./";
