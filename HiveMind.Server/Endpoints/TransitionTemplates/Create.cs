@@ -13,11 +13,11 @@ public class Create
             .WithName("CreateTransitionTemplate");
     }
 
-    public record CreateRequest(string templateName);
+    public record CreateRequest(string Name);
 
     public static Results<Ok, NoContent, ValidationProblem> Handle(ITransitionTemplateService transitionTemplateService, [FromBody] CreateRequest createRequest)
     {
-        transitionTemplateService.Create(new TransitionTemplate() { Name = createRequest.templateName });
+        transitionTemplateService.Create(new TransitionTemplate() { Name = createRequest.Name });
         return TypedResults.Ok();
     }
 }
