@@ -3,6 +3,18 @@ using HiveMind.Server.Domain.Scheduler.Sources;
 
 namespace HiveMind.Server.Domain.Scheduler.Nodes;
 
+public enum ShuffleOptions
+{
+    ShuffleOnce,
+    ShuffleOnRepeat
+}
+
+public class PlayoutOptions
+{
+    public int RepeatCount { get; set; } = 0;
+    public bool Shuffle { get; set; } = false;
+}
+
 public class BlockNode: INode
 {
     public string Name { get; set; } = string.Empty;
@@ -10,7 +22,7 @@ public class BlockNode: INode
     public Dictionary<TransitionSlot, IDataSource> Sources { get; set; } = new Dictionary<TransitionSlot, IDataSource>();
     public Dictionary<TransitionType, int> Transitions { get; set; } = new Dictionary<TransitionType, int>();
     public List<INode> Segments { get; set; } = new List<INode>();
-
+    public PlayoutOptions? PlayoutOptions { get; set; } = new PlayoutOptions();
     public IEnumerable<GenerationResultItem> Generate(GenerationContext context, NodeContext? nodeContext = null)
     {
         var blockContext = new NodeContext
@@ -55,6 +67,21 @@ public class BlockNode: INode
                 StartTime = 0,
                 EndTime = blockContext.Intro.Duration
             });
+        }
+
+        if(PlayoutOptions != null && PlayoutOptions.RepeatCount > 1)
+        {
+            var repeatedSegments = new List<INode>();
+            for(int i = 0; i < PlayoutOptions.RepeatCount; i++)
+            {
+                repeatedSegments.AddRange(Segments);
+            }
+            Segments = repeatedSegments;
+        }
+
+        if(PlayoutOptions != null && PlayoutOptions.Shuffle)
+        {
+            Segments = Segments.OrderBy(x => Guid.NewGuid()).ToList();
         }
 
         foreach(var segment in Segments)
