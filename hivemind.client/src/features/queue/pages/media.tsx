@@ -1,8 +1,8 @@
 import { Container, AppBar, Toolbar, Typography, Button } from "@mui/material";
 import Stack from '@mui/material/Stack';
 
-import { useNavigate, useParams } from "react-router-dom";
-import { getRandomMediabyType } from '../api/requests';
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { RandomMediaByTypeOptions } from "@/api/queryOptions";
 
 import MediaTagging from '../components/MediaTagging';
 import { mediaQueryOptions, tagCategoryOptions, tagCategoryRequirementsOptions, tagOptions } from '../api/queryOptions';
@@ -10,7 +10,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 const MediaQueuePage = () => {
     const { id } = useParams();
-  
+    const [searchParams] = useSearchParams({ type: '', library: '' });
     const navigate = useNavigate();
     const queryClient = useQueryClient(); // Access the cache client
 
@@ -20,17 +20,22 @@ const MediaQueuePage = () => {
     const { data: tags } = useQuery(tagOptions());
 
     const handleNavigate = async () => {
-        const category = media?.libraryType ?? "Other";
+        const category = searchParams.get('type') ?? "Other";
+        const library = searchParams.get('library');
         try {
-            // Fetch data imperatively. This respects caching rules.
-            const data = await queryClient.fetchQuery({
-            queryKey: ['Media'],
-            queryFn: () => getRandomMediabyType(category),
-            staleTime: 0, 
-            });
+            const data = await queryClient.fetchQuery(RandomMediaByTypeOptions(category, library));
+            
+            let url = '/queue/' + data;
+            
+            if (library) {
+                url += (url.includes('?') ? '&' : '?') + 'library=' + library;
+            }
 
-            navigate('/queue/' + data);
-            // You can now safely use the data right here in the handler
+            if (category) {
+                url += (url.includes('?') ? '&' : '?') + 'type=' + category;
+            }
+
+            navigate(url);
         } catch (error) {
             console.error('Fetch failed:', error);
         }

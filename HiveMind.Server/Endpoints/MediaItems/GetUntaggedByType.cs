@@ -12,13 +12,28 @@ public class GetUntaggedByType
 {
     public static void Map(IEndpointRouteBuilder app)
     {
-        app.MapGet("/type/{type}", Handle)
+        app.MapGet("/type/", Handle)
             .WithName("GetUntaggedByType");
     }
 
-    public static Results<Ok<int>, NoContent, NotFound<string>> Handle(IMediaItemService service, [FromRoute] string type)
+    public record Parameters(
+        string? Type,
+        int? Library
+    );
+
+    public static Results<Ok<int>, NoContent, NotFound<string>> Handle(IMediaItemService service, [AsParameters] Parameters mediaParameters)
     {
-        var mediaItems = service.GetAllMediaItems().Where(x => x.Library!.Type.ToString() == type);
+        var mediaItems = service.GetAllMediaItems();
+
+        if(mediaParameters.Type != null)
+        {
+            mediaItems = mediaItems.Where(x => x.Library!.Type.ToString() == mediaParameters.Type);
+        }
+
+        if(mediaParameters.Library != null)
+        {
+            mediaItems = mediaItems.Where(x => x.Library!.Id == mediaParameters.Library);
+        }
 
         var media = mediaItems
             .OrderBy(_ => Random.Shared.Next())

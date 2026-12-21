@@ -31,21 +31,6 @@ export const getMedia = async (id: string): Promise<Media> => {
     return data;
 };
 
-export const getRandomMediabyType = async (type: string): Promise<Media> => {
-    const response = await fetch('/api/mediaitems/type/' + type, {
-        method: 'GET',
-        headers: { 'Content-Type': 'application/json' },
-        body: null
-    });
-
-    if (!response.ok) {
-        throw new Error(`Failed to fetch media: ${response.status} ${response.statusText}`);
-    }
-
-    const data = await response.json();
-    return data;
-};
-
 export const getCategoryOptions = async (): Promise<EnumOptionsObj> => {
     const response = await fetch('/api/tags/categories');
 

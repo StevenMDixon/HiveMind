@@ -8,8 +8,9 @@ import Typography from '@mui/material/Typography';
 import { useQuery,useQueryClient } from '@tanstack/react-query';
 import { queueQueryOptions } from '../api/queryOptions';
 import { useNavigate } from "react-router-dom";
-import { getRandomMediabyType } from '../api/requests';
 import LinearProgress from '@mui/material/LinearProgress';
+import {RandomMediaByTypeOptions} from '@/api/queryOptions';
+
 
 interface QueueCardProps {
     name: string;
@@ -25,13 +26,9 @@ const QueueCard = ({ name, done, total }: QueueCardProps) => {
 
     const handleNavigate = async (name: string) => {
         try {
-            const data = await queryClient.fetchQuery({
-            queryKey: ['Media'],
-            queryFn: () => getRandomMediabyType(name),
-            staleTime: 0, 
-            });
+            const data = await queryClient.fetchQuery(RandomMediaByTypeOptions(name));
 
-            navigate('/queue/' + data);
+            navigate('/queue/' + data + "?type=" + name);
         } catch (error) {
             console.error('Fetch failed:', error);
         }
@@ -50,7 +47,7 @@ const QueueCard = ({ name, done, total }: QueueCardProps) => {
                     <Typography>
                         {done} / {total}
                     </Typography>
-                    <Button onClick={ () => handleNavigate(name) } >Let's Tag 'EM</Button>
+                    <Button sx={{color: 'secondary.main'}} onClick={ () => handleNavigate(name) } >Let's Tag 'EM</Button>
                 </Stack>
                 <LinearProgress
                     sx={{ mt: '1em;' }}
