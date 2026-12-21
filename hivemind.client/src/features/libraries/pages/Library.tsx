@@ -8,13 +8,14 @@ import CustomTable, { type CellData, type PagingData } from '@/components/Custom
 import type { Library } from '../types';
 
 import { libraryQuerySearchOptions, libraryTypesQueryOptions } from '../api/queryOptions';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import LibraryCreateDialog from '../components/LibraryCreateDialog';
 import { useLibraryCreateHook, useLibraryDeleteHook, useLibraryRefreshHook } from '../hooks/libraryHooks';
 import { importKeys } from '@/providers/importKeys';
 import { getImportStatus } from '../api/requests';
 import { Box, Typography } from '@mui/material';
+import { RandomMediaByTypeOptions } from '@/api/queryOptions';
 
 const LibraryPage = () => {
     const { data } = useQuery({
@@ -50,6 +51,26 @@ const LibraryPage = () => {
         refreshLibrary(libraryId)
     }
 
+    const queryClient = useQueryClient(); // Access the cache client
+
+
+    const navigateToRandomMedia = async  (libraryId: number) => {
+
+        try {
+            const data = await queryClient.fetchQuery(RandomMediaByTypeOptions("", libraryId.toString()));
+            
+            let url = '/queue/' + data;
+            
+            if (libraryId) {
+                url += (url.includes('?') ? '&' : '?') + 'library=' + libraryId;
+            }
+
+            navigate(url);
+        } catch (error) {
+            console.error('Fetch failed:', error);
+        }
+    }
+
     const columns = [
         { key: 'id', name: 'ID', align: 'left' },
         { key: 'name', name: 'Name', align: 'left' },
@@ -58,6 +79,7 @@ const LibraryPage = () => {
     ] as CellData<Library>[];
 
     const actionColumns = [
+        { key: 'a5', name: "Tag", align: 'center', action: (e) => navigateToRandomMedia(e.id), icon: "Tag",  disabled: (e: Library) => !e.isProcessed},
         { key: 'a4', name: "View", align: 'center', action: (e) => navigate("/media?library=" + e.id), icon: "View",  disabled: (e: Library) => !e.isProcessed},
         { key: 'a1', name: "Edit", align: 'center', action: (e) => navigate("/libraries/" + e.id), icon: "Edit"  },
         { key: 'a2', name: "Delete", align: 'center', action: (e) => handleDeleteLibrary(e.id), icon: "Delete" },

@@ -104,7 +104,9 @@ const MediaTagging = ({ media, allCategories, tagCategories, availableTags, next
                 tags: tags
             }
         )
+    };
 
+    const handleNext = () => {
         next();
     };
 
@@ -146,7 +148,10 @@ const MediaTagging = ({ media, allCategories, tagCategories, availableTags, next
                     </Select>
                     <Button sx={{width: "40%",  marginLeft: '1em'}} variant="outlined" onClick={handleAddTag}>{selectedTag === 0 ? "Create" : "Add"} Tag</Button>
                 </Stack>
-                    <Button sx={{ width: '100%', border: '1px solid green', color: "green", marginTop: '1em', }} onClick={save} >Save & Next</Button>
+                <Stack direction="row" sx={{marginTop: "1em"}} alignContent="space-between">
+                    <Button sx={{ width: '95%', border: '1px solid green', color: "green", marginRight: '1em' }} onClick={save} >Save</Button>
+                    <Button sx={{ width: '95%', border: (theme) => `1px solid ${theme.palette.secondary.main}`, color: "secondary.main" }} onClick={handleNext} >Next</Button>
+                </Stack>
                 <NewTagModal modalOpen={modalOpen} existingTags={availableTags} categories={allCategories} modalSave={handleCreateNewTag} modalClose={handleCloseModal}/>
             </CardContent>
       </Card>
