@@ -37,8 +37,6 @@ public class FillerStrategyTests
 
         return genContext;
     }
-    
-    // public IDataSource source => new Mock<IDataSource>().Object;
 
     public List<MediaItem> mediaItemsData()
     {
@@ -60,10 +58,13 @@ public class FillerStrategyTests
 
         var source = new CustomDataSource() {Queries = ["Title, Equals, Test"]};
 
-        var results = strat.Generate(context, source, new List<string>(), 10 * 60 * 1000);
+        var targetDuration = 10 * 60 * 1000;
+
+        var results = strat.Generate(context, source, new List<string>(), targetDuration);
 
         Assert.NotNull(results);
         Assert.All(results, item => Assert.IsType<GenerationResultItem>(item));
+        Assert.All(results, item => Assert.True(item.Duration() <= targetDuration));
     }
 }
 

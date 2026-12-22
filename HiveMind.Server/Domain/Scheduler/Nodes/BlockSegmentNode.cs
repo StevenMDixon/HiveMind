@@ -3,8 +3,15 @@ using HiveMind.Server.Domain.Scheduler.DataRetrievers;
 using HiveMind.Server.Domain.Scheduler.Executors;
 using HiveMind.Server.Domain.Scheduler.Sources;
 
-
 namespace HiveMind.Server.Domain.Scheduler.Nodes;
+
+public class SegmentPlayoutOptions
+{
+    public bool? FillDuration { get; set; }
+    public bool UseParentName { get; set; }
+    public SplitterStrategy? splitterStrategy { get; set; }
+    public int? SplitInterval { get; set; }
+}
 
 public class BlockSegmentNode: INode
 {
@@ -14,9 +21,8 @@ public class BlockSegmentNode: INode
     public Dictionary<TransitionType, int>? Transitions { get; set; }
     public required IDataRetriever Retriever { get; set; }
     public int Duration { get; set; }
-    public bool UseParentName { get; set; }
-    public SplitterExecutor? SplitConfig {get; set;}
-    public bool? FillDuration { get; set; }
+    public SegmentPlayoutOptions playoutOptions {get; set;} = new SegmentPlayoutOptions();
+    
 
     public IEnumerable<GenerationResultItem> Generate(GenerationContext context,  NodeContext? nodeContext)
     {
@@ -26,7 +32,7 @@ public class BlockSegmentNode: INode
         {
             Duration = Duration * 60  * 1000,
             UsedDuration = nodeContext!.UsedDuration,
-            Name = UseParentName ? nodeContext!.Name : Name,
+            Name = playoutOptions.UseParentName ? nodeContext!.Name : Name,
             Sources = Utilities.ResolveSources(nodeContext?.Sources, this.Sources),
             Transitions = Transitions != null ? Utilities.RetrieveTransitionSlots(context, Transitions) : nodeContext!.Transitions
         };
@@ -36,7 +42,7 @@ public class BlockSegmentNode: INode
             ("Tag", "Equals", $"{Name}")
         };
 
-        if (UseParentName) customFilters.Add(("Tag", "Contains", $"{nodeContext!.Name}"));
+        if (playoutOptions.UseParentName) customFilters.Add(("Tag", "Contains", $"{nodeContext!.Name}"));
 
         if (sContext.Sources.ContainsKey(TransitionSlot.ShowIntro))
         {
@@ -67,13 +73,12 @@ public class BlockSegmentNode: INode
           sContext.UsedDuration += retrievedDuration;
 
           // if we arent filling the duration, break the loop
-          if(FillDuration.HasValue && !FillDuration.Value || !FillDuration.HasValue) break;
+          if(playoutOptions.FillDuration.HasValue == true && !playoutOptions.FillDuration.Value || !playoutOptions.FillDuration.HasValue == true) break;
         }
 
-        if(SplitConfig != null) selectedItems = SplitConfig.Execute(context, sContext, selectedItems.ToList());
+        if(playoutOptions.splitterStrategy.HasValue) selectedItems = SplitterExecutor.Execute(selectedItems.ToList(), playoutOptions.splitterStrategy.Value, playoutOptions.SplitInterval);
 
-        var be = new BreakExecutor();
-        result.AddRange(be.Execute(context, sContext, selectedItems.ToList()));
+        result.AddRange(BreakExecutor.Execute(context, sContext, selectedItems.ToList()));
 
         if (sContext.Outro != null) result.Add(new GenerationResultItem() { MediaItem = sContext.Outro , StartTime = 0, EndTime = sContext.Outro.Duration, Type = TransitionSlot.ShowOutro });
 

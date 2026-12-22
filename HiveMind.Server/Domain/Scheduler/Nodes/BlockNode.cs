@@ -5,14 +5,16 @@ namespace HiveMind.Server.Domain.Scheduler.Nodes;
 
 public enum ShuffleOptions
 {
-    ShuffleOnce,
-    ShuffleOnRepeat
+    Shuffle,
+    ShuffleBeforeRepeat,
+    ShuffleDuringRepeat
 }
 
 public class PlayoutOptions
 {
     public int RepeatCount { get; set; } = 0;
     public bool Shuffle { get; set; } = false;
+    public ShuffleOptions? ShuffleOption { get; set; } = ShuffleOptions.Shuffle;
 }
 
 public class BlockNode: INode
@@ -69,17 +71,24 @@ public class BlockNode: INode
             });
         }
 
-        if(PlayoutOptions != null && PlayoutOptions.RepeatCount > 1)
+        if(PlayoutOptions != null && PlayoutOptions.ShuffleOption == ShuffleOptions.ShuffleBeforeRepeat)
         {
-            var repeatedSegments = new List<INode>();
-            for(int i = 0; i < PlayoutOptions.RepeatCount; i++)
-            {
-                repeatedSegments.AddRange(Segments);
-            }
-            Segments = repeatedSegments;
+            Segments = Segments.OrderBy(x => Guid.NewGuid()).ToList();
         }
 
-        if(PlayoutOptions != null && PlayoutOptions.Shuffle)
+        if(PlayoutOptions != null && PlayoutOptions.RepeatCount > 1)
+        {
+            var repeatedSegments = RepeatExecutor.Execute(Segments, PlayoutOptions.RepeatCount);
+
+            if(PlayoutOptions.ShuffleOption == ShuffleOptions.ShuffleDuringRepeat)
+            {
+                repeatedSegments = repeatedSegments.OrderBy(x => Guid.NewGuid()).ToList();
+            }
+
+            Segments = repeatedSegments.ToList();
+        }
+
+        if(PlayoutOptions != null && PlayoutOptions.ShuffleOption == ShuffleOptions.Shuffle)
         {
             Segments = Segments.OrderBy(x => Guid.NewGuid()).ToList();
         }

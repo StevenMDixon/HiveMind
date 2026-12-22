@@ -68,10 +68,7 @@ public class BumpStrategyTests: IDisposable
         
         var mockedQueryService = Substitute.For<IQueryService>();
 
-
         var mediaItemService = new MediaItemService(_context);
-
-        var mockedMediaItemService = Substitute.For<IMediaItemService>();
         var mockedProgramService = Substitute.For<IProgramStrategyService>();
         var mockedSchedulingService = Substitute.For<ISchedulingService>();
         var mockedLibraryService = Substitute.For<ILibraryService>();

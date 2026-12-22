@@ -181,9 +181,6 @@ C:/Users/Helreizer55/Documents/GitHub/HiveMind/HiveMind.Tests/obj/Debug/net10.0/
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/HiveMind.Server.deps.json
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/HiveMind.Server.runtimeconfig.json
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/spa.proxy.json
-/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/11222026.json
-/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/11232026.json
-/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/11242026.json
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/appsettings.Development.json
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/appsettings.json
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/HiveMind.Server.staticwebassets.endpoints.json
@@ -347,4 +344,11 @@ C:/Users/Helreizer55/Documents/GitHub/HiveMind/HiveMind.Tests/obj/Debug/net10.0/
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/obj/Debug/net10.0/ref/HiveMind.Tests.dll
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/Castle.Core.dll
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/NSubstitute.dll
-/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/runtimes/win/lib/net6.0/System.Diagnostics.EventLog.Messages.dll
+/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12152026.json
+/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12162026.json
+/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12172026.json
+/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12182026.json
+/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12192026.json
+/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12202026.json
+/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12212026.json
+/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12222026.json

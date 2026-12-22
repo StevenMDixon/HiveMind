@@ -5,9 +5,9 @@ using HiveMind.Server.Domain.Scheduler.Sources;
 
 namespace HiveMind.Server.Domain.Scheduler.Executors;
 
-public class BreakExecutor: IExecutor
+public static class BreakExecutor
 {
-    public IEnumerable<GenerationResultItem> Execute(GenerationContext genContext, NodeContext context, List<GenerationResultItem> data)
+    public static IEnumerable<GenerationResultItem> Execute(GenerationContext genContext, NodeContext context, List<GenerationResultItem> data)
     {
         var results = new List<GenerationResultItem>();
         

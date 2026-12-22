@@ -4,32 +4,27 @@ using HiveMind.Server.Domain.Scheduler.splitter;
 
 namespace HiveMind.Server.Domain.Scheduler.Executors;
 
-public class SplitterExecutor: IExecutor
+public static class SplitterExecutor
 {
-    public SplitterStrategy SplitStrategy { get; set; }
-
-    public int? SplitInterval { get; set; } = 1;
-
-    public IEnumerable<GenerationResultItem> Execute(GenerationContext genContext, NodeContext context, List<GenerationResultItem> data)
+    public static IEnumerable<GenerationResultItem> Execute(IEnumerable<GenerationResultItem> data, SplitterStrategy splitStrategy, int? splitInterval = 1)
     {
         var results = new List<GenerationResultItem>();
 
-        // if we get any data, we don't need to split it further, we naturally have content split already
-        if (data.Count > 1)
+        if (data.Count() > 1)
             return data;
         
-        results.AddRange(data.SelectMany(x => Split(x)));
+        results.AddRange(data.SelectMany(x => Split(x, splitStrategy, splitInterval)));
         
         return results;
     }
 
-    private List<GenerationResultItem> Split(GenerationResultItem data)
+    private static List<GenerationResultItem> Split(GenerationResultItem data, SplitterStrategy splitStrategy, int? splitInterval)
     {
         var results = new List<GenerationResultItem>();
 
-        var splitter = SplitStrategyResolver.Resolve(SplitStrategy);
+        var splitter = SplitStrategyResolver.Resolve(splitStrategy);
 
-        results.AddRange(splitter.Generate(data, SplitInterval ?? 1));
+        results.AddRange(splitter.Generate(data, splitInterval ?? 1));
 
         if (results.Count == 0) results.Add(data);
 
