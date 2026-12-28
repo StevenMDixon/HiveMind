@@ -344,11 +344,12 @@ C:/Users/Helreizer55/Documents/GitHub/HiveMind/HiveMind.Tests/obj/Debug/net10.0/
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/obj/Debug/net10.0/ref/HiveMind.Tests.dll
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/Castle.Core.dll
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/NSubstitute.dll
-/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12152026.json
-/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12162026.json
-/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12172026.json
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12182026.json
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12192026.json
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12202026.json
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12212026.json
 /home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12222026.json
+/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12232026.json
+/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12242026.json
+/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12252026.json
+/home/steven/Documents/Repos/HiveMind/HiveMind.Tests/bin/Debug/net10.0/1/12262026.json

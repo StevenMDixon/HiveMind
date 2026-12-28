@@ -13,12 +13,12 @@ using HiveMind.Server;
 
 namespace HiveMind.Server.Tests.SlotStrategyTests;
 
-public class BumpStrategyTests: IDisposable
+public class BumpOutStrategyTests: IDisposable
 {
     private readonly SqliteDBContext _context;
     private SqliteConnection _connection = null!;
 
-    public BumpStrategyTests()
+    public BumpOutStrategyTests()
     {
         _connection = new SqliteConnection("Data Source=:memory:");
         _connection.Open();
@@ -44,30 +44,30 @@ public class BumpStrategyTests: IDisposable
     {
         var library = new Library()
         {
-            Id = -1,
+            Id = 1,
             Name = "Test Library"
         };
 
         _context.Libraries.Add(library);
+        _context.SaveChanges();
 
         var mediaItems = new List<MediaItem>
         {
-            new MediaItem() {Id= 0, LibraryId = -1, Title="Test", Duration = 5 * 60 * 1000},
-            new MediaItem() {Id= -1, LibraryId = -1, Title="Test", Duration = 6 * 60 * 1000},
-            new MediaItem() {Id= -2, LibraryId = -1, Title="Test", Duration = 1 * 60 * 1000},
-            new MediaItem() {Id= -3, LibraryId = -1, Title="Test", Duration = 4 * 60 * 1000}
+            new MediaItem() {Id= 1, LibraryId = 1, Title="Test In", Duration = 10 * 1000, Tags = new List<Tags>() {new Tags() {Id = 99, Name = "In"}}},
+            new MediaItem() {Id= 2, LibraryId = 1, Title="Test Out", Duration = 5 * 1000, Tags = new List<Tags>() {new Tags() {Id = 98, Name = "Out"}}},
+            new MediaItem() {Id= 3, LibraryId = 1, Title="Test Generic", Duration = 4 * 1000, Tags = new List<Tags>() {new Tags() {Id = 97, Name = "Generic"}}},
+            new MediaItem() {Id= 4, LibraryId = 1, Title="Test", Duration = 4 * 60 * 1000, Tags = new List<Tags>() {new Tags() {Id = 96, Name = "Test"}}}
         };
 
         _context.MediaItems.AddRange(mediaItems);
-        
+
         _context.SaveChanges();
     }
 
-    public GenerationContext getContext() {
+    public GenerationContext getContext(Dictionary<string, string> settings) {
         var genContext = new GenerationContext();
         
-        var mockedQueryService = Substitute.For<IQueryService>();
-
+        var QueryService = new QueryService(_context);
         var mediaItemService = new MediaItemService(_context);
         var mockedProgramService = Substitute.For<IProgramStrategyService>();
         var mockedSchedulingService = Substitute.For<ISchedulingService>();
@@ -76,7 +76,7 @@ public class BumpStrategyTests: IDisposable
         var mockedProgramRotationService = Substitute.For<IProgramRotationService>();
 
         var scheduleDataProvider = new ScheduleDataProvider(
-            mockedQueryService,
+            QueryService,
             mediaItemService,
             mockedProgramService,
             mockedSchedulingService,
@@ -86,25 +86,32 @@ public class BumpStrategyTests: IDisposable
         );
 
         genContext.ScheduleDataProvider = scheduleDataProvider;
-
+        genContext.Settings = settings;
         return genContext;
     }
 
     [Fact]
-    public void BumpStrategy_ShouldFillSlotsCorrectly()
+    public void BumpOutStrategy_ShouldFillSlotsCorrectly()
     {
-        var context = getContext();
+        var settings = new Dictionary<string, string>()
+        {
+            { "Bump Out Tag", "Out" },
+            { "Bump In Tag", "In" },
+            { "Bump Generic Tag", "Generic"}
+        };
 
-        var strat = new BumpStrategy();
+        var context = getContext(settings);
 
-        var source = new CustomDataSource() {Queries = ["Title, Equals, Test"]};
+        var strat = new OutBumpStrategy();
+
+        var source = new CustomDataSource() {Queries = ["Title, Contains, Test"]};
 
         var results = strat.Generate(context, source, new List<string>(), 5 * 60 * 1000);
 
         Assert.NotNull(results);
+        Assert.True(results.Count == 2); // pulls both in an out
         Assert.All(results, item => Assert.IsType<GenerationResultItem>(item));
-        Assert.All(results, item => Assert.True(item.Duration() <= 5 * 60 * 1000));
-        Assert.All(results, item => Assert.True(item.Type == TransitionSlot.Bump));
+
     }
 }
 
