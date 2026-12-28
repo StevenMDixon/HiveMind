@@ -21,8 +21,7 @@ public class BlockSegmentNode: INode
     public Dictionary<TransitionType, int>? Transitions { get; set; }
     public required IDataRetriever Retriever { get; set; }
     public int Duration { get; set; }
-    public SegmentPlayoutOptions playoutOptions {get; set;} = new SegmentPlayoutOptions();
-    
+    public SegmentPlayoutOptions PlayoutOptions {get; set;} = new SegmentPlayoutOptions();
 
     public IEnumerable<GenerationResultItem> Generate(GenerationContext context,  NodeContext? nodeContext)
     {
@@ -32,7 +31,7 @@ public class BlockSegmentNode: INode
         {
             Duration = Duration * 60  * 1000,
             UsedDuration = nodeContext!.UsedDuration,
-            Name = playoutOptions.UseParentName ? nodeContext!.Name : Name,
+            Name = PlayoutOptions.UseParentName ? nodeContext!.Name : Name,
             Sources = Utilities.ResolveSources(nodeContext?.Sources, this.Sources),
             Transitions = Transitions != null ? Utilities.RetrieveTransitionSlots(context, Transitions) : nodeContext!.Transitions
         };
@@ -42,7 +41,7 @@ public class BlockSegmentNode: INode
             ("Tag", "Equals", $"{Name}")
         };
 
-        if (playoutOptions.UseParentName) customFilters.Add(("Tag", "Contains", $"{nodeContext!.Name}"));
+        if (PlayoutOptions.UseParentName) customFilters.Add(("Tag", "Contains", $"{nodeContext!.Name}"));
 
         if (sContext.Sources.ContainsKey(TransitionSlot.ShowIntro))
         {
@@ -73,10 +72,10 @@ public class BlockSegmentNode: INode
           sContext.UsedDuration += retrievedDuration;
 
           // if we arent filling the duration, break the loop
-          if(playoutOptions.FillDuration.HasValue == true && !playoutOptions.FillDuration.Value || !playoutOptions.FillDuration.HasValue == true) break;
+          if(PlayoutOptions.FillDuration.HasValue == true && !PlayoutOptions.FillDuration.Value || !PlayoutOptions.FillDuration.HasValue == true) break;
         }
 
-        if(playoutOptions.splitterStrategy.HasValue) selectedItems = SplitterExecutor.Execute(selectedItems.ToList(), playoutOptions.splitterStrategy.Value, playoutOptions.SplitInterval);
+        if(PlayoutOptions.splitterStrategy.HasValue) selectedItems = SplitterExecutor.Execute(selectedItems.ToList(), PlayoutOptions.splitterStrategy.Value, PlayoutOptions.SplitInterval);
 
         result.AddRange(BreakExecutor.Execute(context, sContext, selectedItems.ToList()));
 

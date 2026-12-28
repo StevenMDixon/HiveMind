@@ -68,30 +68,22 @@ public static class BreakExecutor
 
         var matchedBumps = new List<GenerationResultItem>();
 
-        var searchTags = new List<string>() { context.Name };
+        var searchTags = new List<string>();
 
         for (var i = 0; i < slots.Count; i++)
         {
             var slot = slots[i];
 
-            if (slot.Slot.Equals(TransitionSlot.Filler))
-            {
-                fillerLocation.Add(i);
-                continue;
-            }
-
             var mappedSlot = slot.Slot;
 
             if (mappedSlot.Equals(TransitionSlot.InBump) || mappedSlot.Equals(TransitionSlot.OutBump)) mappedSlot = TransitionSlot.Bump;
 
-            if (!slotMedia.ContainsKey(mappedSlot))
+            if (!slotMedia.ContainsKey(mappedSlot) || mappedSlot.Equals(TransitionSlot.Filler))
             {
-                //if we don't have a source use the filler!
                 fillerLocation.Add(i);
                 continue;
             }
 
-            // figure out how to get Coming up next promos
             var slotStrategy = SlotStrategyResolver.Resolve(slot.Slot);
 
             var nodeEvents = slotStrategy.Generate(genContext, slotMedia[mappedSlot], searchTags, remainingDuration);
@@ -149,7 +141,7 @@ public static class BreakExecutor
                 // Unused time is refunded on normal filler blocks so that there are no odd cuts in the middle of a filler block.  CutFiller blocks do not refund time as they are the last filler block and should be filled to the end of the break.
                 refundedTime = remainingFillDuration - filled.Sum(x => x.EndTime - x.StartTime);
 
-                filledSlots.Insert(needingFiller, filled);
+                filledSlots[needingFiller].AddRange(filled);
             }
         }
 

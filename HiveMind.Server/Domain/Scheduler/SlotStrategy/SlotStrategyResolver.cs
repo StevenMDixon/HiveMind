@@ -9,13 +9,14 @@ public static class SlotStrategyResolver
         return slot switch
         {
             TransitionSlot.Promo => new PromoStrategy(),
-            TransitionSlot.Ident => new IdentStrategy(),
-            TransitionSlot.OutBump => new OutBumpStrategy(),
-            TransitionSlot.InBump    => new InBumpStrategy(),
-            TransitionSlot.Commercial => new CommercialStrategy(),
             TransitionSlot.Filler => new FillerStrategy(),
+            TransitionSlot.OutBump => new OutBumpStrategy(),
             TransitionSlot.CutFiller => new CutFillerStrategy(),
-            _ => new DefaultStrategy()
+            TransitionSlot.Ident => new DefaultStrategy(TransitionSlot.Ident),
+            TransitionSlot.InBump => new DefaultStrategy(TransitionSlot.InBump),
+            TransitionSlot.Commercial => new DefaultStrategy(TransitionSlot.Commercial),
+            TransitionSlot.Bump => new DefaultStrategy(TransitionSlot.Bump),
+            _ => new DefaultStrategy(TransitionSlot.Media)
         };
     }
 }
