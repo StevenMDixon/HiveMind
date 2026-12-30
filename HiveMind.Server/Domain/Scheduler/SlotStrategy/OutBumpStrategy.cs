@@ -11,7 +11,7 @@ public class OutBumpStrategy: ISlotStrategy
     {
         var bumpOutFilter = new List<(string, string, string)>
         {
-            (QueryAllowedFields.Duration.ToString(), QueryAllowedOperators.LessThanEquals.ToString(), (duration).ToString()),
+            (QueryAllowedFields.Duration.ToString(), QueryAllowedOperators.LessThanEquals.ToString(), duration.ToString()),
             (QueryAllowedFields.Tag.ToString(), QueryAllowedOperators.Equals.ToString(), context.Settings["Bump Out Tag"] ?? "Out"),
         };
 

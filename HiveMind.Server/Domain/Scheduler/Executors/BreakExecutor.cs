@@ -70,6 +70,8 @@ public static class BreakExecutor
 
         var searchTags = new List<string>();
 
+        if (context.UseNameForTransitions) searchTags.Add(context.Name);
+
         for (var i = 0; i < slots.Count; i++)
         {
             var slot = slots[i];

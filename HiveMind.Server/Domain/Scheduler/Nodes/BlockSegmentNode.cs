@@ -2,14 +2,15 @@
 using HiveMind.Server.Domain.Scheduler.DataRetrievers;
 using HiveMind.Server.Domain.Scheduler.Executors;
 using HiveMind.Server.Domain.Scheduler.Sources;
+using static HiveMind.Server.Domain.Enums.QueryEnums;
 
 namespace HiveMind.Server.Domain.Scheduler.Nodes;
 
 public class SegmentPlayoutOptions
 {
-    public bool? FillDuration { get; set; }
-    public bool UseParentName { get; set; }
-    public SplitterStrategy? splitterStrategy { get; set; }
+    public bool? FillDuration { get; set; } = false;
+    public bool UseNameForTransitions { get; set; }
+    public SplitterStrategy? splitterStrategy { get; set; } 
     public int? SplitInterval { get; set; }
 }
 
@@ -31,18 +32,14 @@ public class BlockSegmentNode: INode
         {
             Duration = Duration * 60  * 1000,
             UsedDuration = nodeContext!.UsedDuration,
-            Name = PlayoutOptions.UseParentName ? nodeContext!.Name : Name,
+            Name = Name,
+            UseNameForTransitions = PlayoutOptions.UseNameForTransitions,
             Sources = Utilities.ResolveSources(nodeContext?.Sources, this.Sources),
             Transitions = Transitions != null ? Utilities.RetrieveTransitionSlots(context, Transitions) : nodeContext!.Transitions
         };
 
-        var customFilters = new List<(string, string, string)>
-        {
-            ("Tag", "Equals", $"{Name}")
-        };
-
-        if (PlayoutOptions.UseParentName) customFilters.Add(("Tag", "Contains", $"{nodeContext!.Name}"));
-
+        var customFilters = PlayoutOptions.UseNameForTransitions ? new List<(string, string, string)>(){(QueryAllowedFields.Tag.ToString(), QueryAllowedOperators.Contains.ToString(), Name)}: [];
+        
         if (sContext.Sources.ContainsKey(TransitionSlot.ShowIntro))
         {
             sContext.Intro = MediaItemRetriever.GetMedia(context, sContext.Sources[TransitionSlot.ShowIntro], 1, customFilters).FirstOrDefault();
