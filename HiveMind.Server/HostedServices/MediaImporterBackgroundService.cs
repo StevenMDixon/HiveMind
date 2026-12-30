@@ -1,8 +1,6 @@
 ﻿using FFMpegCore;
 using HiveMind.Server.Domain.Importer;
-using HiveMind.Server.Hubs;
 using HiveMind.Server.Services;
-using Microsoft.AspNetCore.SignalR;
 using System.Diagnostics;
 using System.Text.RegularExpressions;
 
@@ -74,7 +72,16 @@ public partial class MediaImporterBackgroundService(
                         catch (Exception e)
                         {
                             _logger.LogError(e, "Error while getting files from library path: {LibraryPath}", targetLibary.Path);
+                            // Mark the library as processed even if there was an error
+                            targetLibary.IsProcessed = true;
+                            libraryService.Update(targetLibary);
+                            continue;
                         }
+
+                        mediaItemsToDelete = [..currentMediaItems.ExceptBy(files, x => Path.Join(mountedPath.TrimEnd('/'), x.FilePath.TrimStart('/')))];
+                        
+                        // remove files that are already in currentMediaItems
+                        files = files.Where((x) => currentMediaItems.Any(y => Path.Join(mountedPath.TrimEnd('/'), y.FilePath.TrimStart('/')) == x) == false).ToList();
 
                         await importStatusService.UpdateStatusAsync(
                             new BackgroundServiceStatusDto(
@@ -83,15 +90,13 @@ public partial class MediaImporterBackgroundService(
                             )
                         );
 
-                        mediaItemsToDelete = [..currentMediaItems.ExceptBy(files, x => mountedPath.Trim('/') + x.FilePath.TrimStart('/'))];
-
                         var importer = ImporterFactory.Resolve(targetLibary.Type);
 
                         var tagService = scope.ServiceProvider.GetRequiredService<ITagService>();
                         var showService = scope.ServiceProvider.GetRequiredService<IShowService>();
                         var queryService = scope.ServiceProvider.GetRequiredService<IQueryService>();
 
-                        var importerResults = importer.Generate([.. files.Where(x => !currentMediaItems.Any(y => y.FilePath == x))], mountedPath, targetLibary.Path, targetLibary.DefaultTags, showService, tagService, queryService);
+                        var importerResults = importer.Generate(files, mountedPath, targetLibary.Path, targetLibary.DefaultTags, showService, tagService, queryService);
 
                         await importStatusService.UpdateStatusAsync(
                             new BackgroundServiceStatusDto(
