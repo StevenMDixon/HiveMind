@@ -5,3 +5,4 @@ obj/*
 /schedules/*
 /thumbs/*
 1/*
+[0-9]/

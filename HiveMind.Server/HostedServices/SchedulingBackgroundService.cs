@@ -5,13 +5,15 @@ using HiveMind.Server.Domain.Scheduler.Batches;
 using HiveMind.Server.Domain.Scheduler.DataProvider;
 using HiveMind.Server.Entities;
 using HiveMind.Server.Services;
+using HiveMind.Server.Domain.DroneManager;
 
 namespace HiveMind.Server.HostedServices;
 
 public class SchedulingBackgroundService(
     IServiceScopeFactory scopeFactory, 
     ILogger<SchedulingBackgroundService> logger,
-    SchedulerStatusService schedulerStatusService
+    SchedulerStatusService schedulerStatusService,
+    DroneManagerService droneManagerService
     ) : BackgroundService
 {
     private readonly IServiceScopeFactory _scopeFactory = scopeFactory;
@@ -209,6 +211,9 @@ public class SchedulingBackgroundService(
             batchItem.IsCompleted = true;
             batchService.UpdateBatchItem(batchItem);
             
+            await droneManagerService.ScheduleUpdatedAsync(new DroneManagerServiceStatusDto(
+                $"Schedule updated for batch item {batchItem.Id}"
+            ));
         }
 
         return;
