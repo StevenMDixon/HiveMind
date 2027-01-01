@@ -10,19 +10,26 @@ public class GetScheduleData
 {
     public static void Map(IEndpointRouteBuilder app)
     {
-        app.MapGet("/Schedules/{id:int}", Handle)
+        app.MapGet("/Schedules/{hostname}", Handle)
             .WithName("GetScheduleData");
     }
 
     public record DroneScheduleResults(string StationNumber, string ScheduleJson);
 
-    public static Results<Ok<List<DroneScheduleResults>>, NoContent, ValidationProblem> Handle(IDroneService droneService, [FromRoute] int id, [FromQuery] DateTime? date)
+    public static Results<Ok<List<DroneScheduleResults>>, NoContent, ValidationProblem> Handle(IDroneService droneService, [FromRoute] string hostname, [FromQuery] DateTime? date)
     {
         var requestedDate = date ?? DateTime.Today;
 
         var currentDateOnly = DateOnly.FromDateTime(requestedDate);
+        
+        var drone = droneService.GetByHostName(hostname);
 
-        var droneScheduleData = droneService.GetDroneSchedule(id, currentDateOnly);
+        if(drone == null)
+        {
+            return TypedResults.NoContent();
+        }
+
+        var droneScheduleData = droneService.GetDroneSchedule(drone.Id, currentDateOnly);
 
         if (droneScheduleData.Count == 0)
         {

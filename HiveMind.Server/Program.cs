@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using FluentValidation;
 using HiveMind.Server;
+using HiveMind.Server.Domain.DroneManager;
 using HiveMind.Server.Domain.Scheduler.DataProvider;
 using HiveMind.Server.Endpoints;
 using HiveMind.Server.HostedServices;
@@ -46,6 +47,7 @@ builder.Services.AddHostedService<MediaImporterBackgroundService>();
 
 builder.Services.AddSingleton<ImportStatusService>();
 builder.Services.AddSingleton<SchedulerStatusService>();
+builder.Services.AddSingleton<DroneManagerService>();
 
 builder.Services.AddSignalR().AddJsonProtocol(options =>
     {
@@ -70,7 +72,10 @@ using (var scope = app.Services.CreateScope())
 app.UseDefaultFiles();
 app.MapStaticAssets();
 
+// Hub for front end
 app.MapHub<BackgroundServiceHub>("/hubs/services");
+// Hub for drone management
+app.MapHub<DroneManagerHub>("/hubs/drone");
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

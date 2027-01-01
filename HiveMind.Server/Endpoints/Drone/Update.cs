@@ -1,4 +1,5 @@
-﻿using HiveMind.Server.Services;
+﻿using HiveMind.Server.Domain.DroneManager;
+using HiveMind.Server.Services;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,7 +15,11 @@ public class Update
 
     public record UpdateRequest(int Id, string? HostName, string? Name, int? Slots, List<int>? Stations);
 
-    public static Results<Ok, NoContent, ValidationProblem, NotFound> Handle(IDroneService droneService, IStationService stationService, [FromBody] UpdateRequest updateRequest)
+    public async static Task<Results<Ok, NoContent, ValidationProblem, NotFound>> Handle(
+        IDroneService droneService, 
+        IStationService stationService, 
+        DroneManagerService droneManagerService,
+    [FromBody] UpdateRequest updateRequest)
     {
         var drone = droneService.GetById(updateRequest.Id);
 
@@ -27,14 +32,24 @@ public class Update
         drone.Name = updateRequest.Name ?? drone.Name ;
         drone.StationSlots = updateRequest.Slots ?? drone.StationSlots;
 
+
+        var stationsChanged = false;
         if(updateRequest.Stations != null)
         {
             var stations = stationService.GetByIds(updateRequest.Stations);
 
             drone.Stations = stations.ToList();
+            stationsChanged = true;
         }
 
         droneService.Update(drone);
+
+        if (stationsChanged)
+        {
+            await droneManagerService.ScheduleUpdatedAsync(new DroneManagerServiceStatusDto(
+                $"Stations updated for drone {drone.Id}"
+            ));
+        }
 
         return TypedResults.Ok();
     }

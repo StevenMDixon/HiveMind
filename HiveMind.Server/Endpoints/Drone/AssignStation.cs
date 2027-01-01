@@ -1,4 +1,5 @@
-﻿using HiveMind.Server.Services;
+﻿using HiveMind.Server.Domain.DroneManager;
+using HiveMind.Server.Services;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,7 +15,8 @@ public class AssignStation
 
     public record StationAssigmentRequest(List<int> StationIds);
 
-    public static Results<Ok, NoContent, ValidationProblem> Handle(IDroneService droneService, [FromBody] StationAssigmentRequest stationAssigmentRequest)
+    public static Results<Ok, NoContent, ValidationProblem> Handle(
+        IDroneService droneService, DroneManagerService droneManagerService, [FromBody] StationAssigmentRequest stationAssigmentRequest)
     {
         
 
